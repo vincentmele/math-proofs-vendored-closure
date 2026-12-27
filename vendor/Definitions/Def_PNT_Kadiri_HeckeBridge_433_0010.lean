@@ -6,6 +6,8 @@ By abcdefg, published 2026-10-12 12:46 UTC.
 Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
   (This bundle is dated 2026-10-12 12:46 UTC.)
 Mechanical edits: this comment only. Otherwise the bundle, byte for byte.
+Renamed on 2026-12-27 (duplicate names; the owner's decision of that day): 197 occurrences of 58 constants of the PNT_Kadiri_HeckeBridge bundles, 25 of them declared here, given the suffix `_vendored_<bundle>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Definitions.Def_HeckeSevenEighths
 import Definitions.Def_PNT_Kadiri_HeckeBridge_433_0009
@@ -23,89 +25,89 @@ namespace OAI
 namespace SevenEighths.IdealEuler
 
 open ActualEisensteinCubic UniqueFactorizationMonoid
-open CompletedGauss (MulFiber mulFiber_moebius_sum)
+open CompletedGauss (MulFiber_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 mulFiber_moebius_sum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002)
 
 open scoped BigOperators Classical
 
 noncomputable section
 
-def normWeight (s : ℂ) : Ideal O →*₀ ℂ where
-  toFun := CubicEisenstein.fullIdealWeight s
-  map_zero' := by simp [CubicEisenstein.fullIdealWeight]
-  map_one' := by simp [CubicEisenstein.fullIdealWeight]
+def normWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (s : ℂ) : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 →*₀ ℂ where
+  toFun := CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009 s
+  map_zero' := by simp [CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009]
+  map_one' := by simp [CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009]
   map_mul' I J := by
     by_cases hI : I = 0
-    · simp [CubicEisenstein.fullIdealWeight, hI]
+    · simp [CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009, hI]
     by_cases hJ : J = 0
-    · simp [CubicEisenstein.fullIdealWeight, hJ]
-    simp only [CubicEisenstein.fullIdealWeight, hI, hJ, mul_ne_zero hI hJ,
+    · simp [CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009, hJ]
+    simp only [CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009, hI, hJ, mul_ne_zero hI hJ,
       ite_false, map_mul, Nat.cast_mul]
     exact Complex.natCast_mul_natCast_cpow _ _ _
 
-def weighted (a : Ideal O →*₀ ℂ) (s : ℂ) : Ideal O →*₀ ℂ where
-  toFun I := a I * normWeight s I
+def weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (a : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 →*₀ ℂ) (s : ℂ) : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 →*₀ ℂ where
+  toFun I := a I * normWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 s I
   map_zero' := by rw [map_zero, map_zero, zero_mul]
   map_one' := by rw [map_one, map_one, one_mul]
   map_mul' I J := by simp only [map_mul]; ring
 
-def series (a : Ideal O →*₀ ℂ) (s : ℂ) : ℂ := ∑' I : Ideal O, weighted a s I
+def series_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (a : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 →*₀ ℂ) (s : ℂ) : ℂ := ∑' I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001, weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a s I
 
-def inverseSeries (a : Ideal O →*₀ ℂ) (s : ℂ) : ℂ :=
-  ∑' I : Ideal O, (moebius I : ℂ) * weighted a s I
+def inverseSeries_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (a : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 →*₀ ℂ) (s : ℂ) : ℂ :=
+  ∑' I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001, (moebius I : ℂ) * weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a s I
 
-theorem weighted_summable_norm (a : Ideal O →*₀ ℂ) (ha : ∀ I, ‖a I‖ ≤ 1)
-    (s : ℂ) (hs : 1 < s.re) : Summable (fun I : Ideal O => ‖weighted a s I‖) := by
-  apply (CubicEisenstein.fullIdealWeight_summable_norm s hs).of_nonneg_of_le
+theorem weighted_summable_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (a : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 →*₀ ℂ) (ha : ∀ I, ‖a I‖ ≤ 1)
+    (s : ℂ) (hs : 1 < s.re) : Summable (fun I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 => ‖weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a s I‖) := by
+  apply (CubicEisenstein.fullIdealWeight_summable_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009 s hs).of_nonneg_of_le
     (fun _ => norm_nonneg _)
   intro I
-  change ‖a I * CubicEisenstein.fullIdealWeight s I‖ ≤ _
+  change ‖a I * CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009 s I‖ ≤ _
   rw [norm_mul]
   exact mul_le_of_le_one_left (norm_nonneg _) (ha I)
 
 
-theorem inverse_summable_norm (a : Ideal O →*₀ ℂ) (ha : ∀ I, ‖a I‖ ≤ 1)
+theorem inverse_summable_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (a : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 →*₀ ℂ) (ha : ∀ I, ‖a I‖ ≤ 1)
     (s : ℂ) (hs : 1 < s.re) :
-    Summable (fun I : Ideal O => ‖(moebius I : ℂ) * weighted a s I‖) := by
-  apply (weighted_summable_norm a ha s hs).of_nonneg_of_le (fun _ => norm_nonneg _)
+    Summable (fun I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 => ‖(moebius I : ℂ) * weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a s I‖) := by
+  apply (weighted_summable_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a ha s hs).of_nonneg_of_le (fun _ => norm_nonneg _)
   intro I
   rw [norm_mul]
-  exact mul_le_of_le_one_left (norm_nonneg _) (CubicEisenstein.norm_ideal_moebius_le_one I)
+  exact mul_le_of_le_one_left (norm_nonneg _) (CubicEisenstein.norm_ideal_moebius_le_one_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 I)
 
 
-theorem inverseSeries_mul_series (a : Ideal O →*₀ ℂ) (ha : ∀ I, ‖a I‖ ≤ 1)
-    (s : ℂ) (hs : 1 < s.re) : inverseSeries a s * series a s = 1 := by
-  let f := weighted a s
-  let F : Ideal O × Ideal O → ℂ := fun p => (moebius p.1 : ℂ) * f (p.1 * p.2)
-  have hprod := (inverse_summable_norm a ha s hs).mul_norm (weighted_summable_norm a ha s hs)
+theorem inverseSeries_mul_series_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (a : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 →*₀ ℂ) (ha : ∀ I, ‖a I‖ ≤ 1)
+    (s : ℂ) (hs : 1 < s.re) : inverseSeries_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a s * series_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a s = 1 := by
+  let f := weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a s
+  let F : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 × Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 → ℂ := fun p => (moebius p.1 : ℂ) * f (p.1 * p.2)
+  have hprod := (inverse_summable_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a ha s hs).mul_norm (weighted_summable_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a ha s hs)
   have hF : Summable F := by
     apply hprod.of_norm.congr
     intro p
     dsimp only [F, f]
     rw [map_mul]
     ring
-  have hfiber (B : Ideal O) : (∑' p : MulFiber B, F p.1) = if B = 1 then 1 else 0 := by
+  have hfiber (B : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001) : (∑' p : MulFiber_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 B, F p.1) = if B = 1 then 1 else 0 := by
     by_cases hB : B = 0
     · subst B
-      have hz (p : MulFiber 0) : F p.1 = 0 := by simp only [F, p.2, map_zero, mul_zero]
+      have hz (p : MulFiber_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 0) : F p.1 = 0 := by simp only [F, p.2, map_zero, mul_zero]
       simp only [hz, tsum_zero, zero_ne_one, ite_false]
     · calc
-        _ = (∑' p : MulFiber B, (moebius p.1.1 : ℂ)) * f B := by
+        _ = (∑' p : MulFiber_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 B, (moebius p.1.1 : ℂ)) * f B := by
           rw [← tsum_mul_right]
           exact tsum_congr (fun p => by simp only [F, p.2])
         _ = _ := by
-          rw [mulFiber_moebius_sum B hB]
+          rw [mulFiber_moebius_sum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 B hB]
           split_ifs with hB1
           · subst B
             simp only [map_one, one_mul]
           · exact zero_mul _
-  have hsum := hF.hasSum.tsum_fiberwise (fun p : Ideal O × Ideal O => p.1 * p.2)
-  change HasSum (fun B : Ideal O => ∑' p : MulFiber B, F p.1) (∑' p, F p) at hsum
+  have hsum := hF.hasSum.tsum_fiberwise (fun p : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 × Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 => p.1 * p.2)
+  change HasSum (fun B : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 => ∑' p : MulFiber_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 B, F p.1) (∑' p, F p) at hsum
   simp_rw [hfiber] at hsum
   have hFone : (∑' p, F p) = 1 := by simpa using hsum.tsum_eq.symm
   calc
-    _ = ∑' p : Ideal O × Ideal O, ((moebius p.1 : ℂ) * f p.1) * f p.2 :=
-      tsum_mul_tsum_of_summable_norm (inverse_summable_norm a ha s hs)
-        (weighted_summable_norm a ha s hs)
+    _ = ∑' p : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 × Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001, ((moebius p.1 : ℂ) * f p.1) * f p.2 :=
+      tsum_mul_tsum_of_summable_norm (inverse_summable_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a ha s hs)
+        (weighted_summable_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 a ha s hs)
     _ = ∑' p, F p := by
       apply tsum_congr
       intro p
@@ -132,90 +134,90 @@ namespace SevenEighths.HeckeFamily
 
 private instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0010_1 : IsPrincipalIdealRing O := IsCyclotomicExtension.Rat.three_pid K
 
-def idealCoeff (χ : Character) : Ideal O →*₀ ℂ :=
-  IdealCharacter.ofResidue χ.modulus χ.residue χ.unit_trivial
+def idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) : Ideal O →*₀ ℂ :=
+  IdealCharacter.ofResidue_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 χ.modulus χ.residue χ.unit_trivial
 
 
-theorem idealCoeff_span (χ : Character) {z : O} (hz : z ≠ 0) :
-    idealCoeff χ (Ideal.span {z}) = elementCoeff χ z :=
-  IdealCharacter.ofResidue_span χ.modulus χ.residue χ.unit_trivial hz
+theorem idealCoeff_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) {z : O} (hz : z ≠ 0) :
+    idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ (Ideal.span {z}) = elementCoeff χ z :=
+  IdealCharacter.ofResidue_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 χ.modulus χ.residue χ.unit_trivial hz
 
-theorem coordinateElement_eq_baseline (a b : ℤ) :
-    coordinateElement a b = ActualEisensteinCoordinates.eval a b := rfl
+theorem coordinateElement_eq_baseline_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (a b : ℤ) :
+    coordinateElement a b = ActualEisensteinCoordinates.eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b := rfl
 
-def coordinateEquiv : (ℤ × ℤ) ≃ O :=
+def coordinateEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 : (ℤ × ℤ) ≃ O :=
   Equiv.ofBijective (fun n => coordinateElement n.1 n.2)
     ⟨fun _ _ h => Prod.ext
-      (ActualEisensteinCoordinates.unique_coordinates h).1
-      (ActualEisensteinCoordinates.unique_coordinates h).2,
-      HeckeCoordinates.coordinateElement_surjective⟩
+      (ActualEisensteinCoordinates.unique_coordinates_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 h).1
+      (ActualEisensteinCoordinates.unique_coordinates_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 h).2,
+      HeckeCoordinates.coordinateElement_surjective_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007⟩
 
-theorem normForm_eq_absNorm_span (n : ℤ × ℤ) :
-    EisensteinTheta.normForm n.1 n.2 =
+theorem normForm_eq_absNorm_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (n : ℤ × ℤ) :
+    EisensteinTheta.normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n.1 n.2 =
       (Ideal.absNorm (Ideal.span {coordinateElement n.1 n.2}) : ℝ) := by
-  rw [coordinateElement_eq_baseline,
-    ← ActualEisensteinCubic.eisEmbedding_norm_sq_eq_absNorm_span,
-    ActualEisensteinCubic.eisEmbedding_eval_norm_sq]
-  simp only [EisensteinTheta.normForm, Int.cast_add, Int.cast_sub, Int.cast_mul, pow_two]
+  rw [coordinateElement_eq_baseline_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010,
+    ← ActualEisensteinCubic.eisEmbedding_norm_sq_eq_absNorm_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007,
+    ActualEisensteinCubic.eisEmbedding_eval_norm_sq_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006]
+  simp only [EisensteinTheta.normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003, Int.cast_add, Int.cast_sub, Int.cast_mul, pow_two]
 
-def elementTerm (χ : Character) (s : ℂ) (z : O) : ℂ :=
+def elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) (s : ℂ) (z : O) : ℂ :=
   elementCoeff χ z / (Ideal.absNorm (Ideal.span {z}) : ℂ) ^ s
 
-def idealTerm (χ : Character) (s : ℂ) (I : Ideal O) : ℂ :=
-  idealCoeff χ I / (Ideal.absNorm I : ℂ) ^ s
+def idealTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) (s : ℂ) (I : Ideal O) : ℂ :=
+  idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ I / (Ideal.absNorm I : ℂ) ^ s
 
-theorem elementTerm_coordinate (χ : Character) (s : ℂ) (n : ℤ × ℤ) :
-    elementTerm χ s (coordinateEquiv n) =
+theorem elementTerm_coordinate_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) (s : ℂ) (n : ℤ × ℤ) :
+    elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s (coordinateEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 n) =
       elementCoeff χ (coordinateElement n.1 n.2) /
-        (EisensteinTheta.normForm n.1 n.2 : ℂ) ^ s := by
+        (EisensteinTheta.normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n.1 n.2 : ℂ) ^ s := by
   change elementCoeff χ (coordinateElement n.1 n.2) /
     (Ideal.absNorm (Ideal.span {coordinateElement n.1 n.2}) : ℂ) ^ s = _
-  rw [normForm_eq_absNorm_span]
+  rw [normForm_eq_absNorm_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010]
   rw [Complex.ofReal_natCast]
 
-theorem elementTerm_hasSum (χ : Character) {s : ℂ} (hs : 1 < s.re) :
-    HasSum (elementTerm χ s) (continuedLattice χ s) := by
-  apply coordinateEquiv.hasSum_iff.mp
-  change HasSum (fun n => elementTerm χ s (coordinateEquiv n)) _
-  simpa only [elementTerm_coordinate] using continuedLattice_hasSum χ hs
+theorem elementTerm_hasSum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) {s : ℂ} (hs : 1 < s.re) :
+    HasSum (elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s) (continuedLattice χ s) := by
+  apply coordinateEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010.hasSum_iff.mp
+  change HasSum (fun n => elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s (coordinateEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 n)) _
+  simpa only [elementTerm_coordinate_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010] using continuedLattice_hasSum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ hs
 
-theorem elementTerm_zero (χ : Character) {s : ℂ} (hs : s ≠ 0) :
-    elementTerm χ s 0 = 0 := by
-  simp [elementTerm, Complex.zero_cpow hs]
+theorem elementTerm_zero_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) {s : ℂ} (hs : s ≠ 0) :
+    elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s 0 = 0 := by
+  simp [elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010, Complex.zero_cpow hs]
 
-theorem elementTerm_unit_mul (χ : Character) (s : ℂ) (u : Oˣ) (z : O) :
-    elementTerm χ s ((u : O) * z) = elementTerm χ s z := by
-  unfold elementTerm
+theorem elementTerm_unit_mul_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) (s : ℂ) (u : Oˣ) (z : O) :
+    elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s ((u : O) * z) = elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s z := by
+  unfold elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010
   rw [elementCoeff_unit_mul, Ideal.span_singleton_mul_left_unit u.isUnit]
 
-theorem elementTerm_idealGenerator (χ : Character) (s : ℂ)
-    (I : UnrestrictedIdealReindex.NonzeroIdeal) :
-    elementTerm χ s (ConcretePrimeRowBridge.idealGenerator I.val) = idealTerm χ s I.val := by
-  unfold elementTerm idealTerm
-  rw [ConcretePrimeRowBridge.span_idealGenerator]
+theorem elementTerm_idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) (s : ℂ)
+    (I : UnrestrictedIdealReindex.NonzeroIdeal_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009) :
+    elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s (ConcretePrimeRowBridge.idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 I.val) = idealTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s I.val := by
+  unfold elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 idealTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010
+  rw [ConcretePrimeRowBridge.span_idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008]
   congr 1
-  exact (IdealCharacter.ofResidue_of_generator χ.modulus χ.residue χ.unit_trivial
-    I.property (ConcretePrimeRowBridge.span_idealGenerator I.val)).symm
+  exact (IdealCharacter.ofResidue_of_generator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 χ.modulus χ.residue χ.unit_trivial
+    I.property (ConcretePrimeRowBridge.span_idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 I.val)).symm
 
-theorem continuedLattice_eq_six_ideal_tsum (χ : Character) {s : ℂ} (hs : 1 < s.re) :
-    continuedLattice χ s = 6 * ∑' I : Ideal O, idealTerm χ s I := by
+theorem continuedLattice_eq_six_ideal_tsum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) {s : ℂ} (hs : 1 < s.re) :
+    continuedLattice χ s = 6 * ∑' I : Ideal O, idealTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s I := by
   have hs₀ : s ≠ 0 := by intro h; norm_num [h] at hs
-  have h := UnrestrictedIdealReindex.tsum_unit_invariant_of_zero (elementTerm χ s)
-    (elementTerm_hasSum χ hs).summable (elementTerm_zero χ hs₀)
-    (elementTerm_unit_mul χ s)
-  rw [(elementTerm_hasSum χ hs).tsum_eq] at h
-  simp_rw [elementTerm_idealGenerator] at h
-  have hsum : (∑' I : UnrestrictedIdealReindex.NonzeroIdeal, idealTerm χ s I.val) =
-      ∑' I : Ideal O, idealTerm χ s I := by
+  have h := UnrestrictedIdealReindex.tsum_unit_invariant_of_zero_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009 (elementTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s)
+    (elementTerm_hasSum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ hs).summable (elementTerm_zero_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ hs₀)
+    (elementTerm_unit_mul_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s)
+  rw [(elementTerm_hasSum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ hs).tsum_eq] at h
+  simp_rw [elementTerm_idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010] at h
+  have hsum : (∑' I : UnrestrictedIdealReindex.NonzeroIdeal_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009, idealTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s I.val) =
+      ∑' I : Ideal O, idealTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s I := by
     apply tsum_subtype_eq_of_support_subset
     intro I hI hzero
-    exact hI (by rw [hzero]; unfold idealTerm; rw [map_zero]; exact zero_div _)
+    exact hI (by rw [hzero]; unfold idealTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010; rw [map_zero]; exact zero_div _)
   rwa [hsum] at h
 
 
-theorem LFunction_eq_ideal_tsum (χ : Character) {s : ℂ} (hs : 1 < s.re) :
-    LFunction χ s = ∑' I : Ideal O, idealTerm χ s I := by
-  rw [LFunction, continuedLattice_eq_six_ideal_tsum χ hs]
+theorem LFunction_eq_ideal_tsum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) {s : ℂ} (hs : 1 < s.re) :
+    LFunction χ s = ∑' I : Ideal O, idealTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s I := by
+  rw [LFunction, continuedLattice_eq_six_ideal_tsum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ hs]
   ring
 
 theorem LFunction_differentiableAt (χ : Character) {s : ℂ}
@@ -244,30 +246,30 @@ namespace SevenEighths.HeckeFamily
 
 private instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0010_2 : IsPrincipalIdealRing O := IsCyclotomicExtension.Rat.three_pid K
 
-theorem idealCoeff_norm_le_one (χ : Character) (I : Ideal O) : ‖idealCoeff χ I‖ ≤ 1 := by
+theorem idealCoeff_norm_le_one_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) (I : Ideal O) : ‖idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ I‖ ≤ 1 := by
   let : Finite (O ⧸ χ.modulus) := Ring.HasFiniteQuotients.finiteQuotient χ.modulus_ne_bot
-  exact IdealCharacter.norm_ofResidue_le_one χ.modulus χ.residue χ.unit_trivial I
+  exact IdealCharacter.norm_ofResidue_le_one_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 χ.modulus χ.residue χ.unit_trivial I
 
-theorem idealTerm_eq_weighted (χ : Character) (s : ℂ) (I : Ideal O) :
-    idealTerm χ s I = IdealEuler.weighted (idealCoeff χ) s I := by
-  change idealCoeff χ I / (Ideal.absNorm I : ℂ)^s =
-    idealCoeff χ I * CubicEisenstein.fullIdealWeight s I
+theorem idealTerm_eq_weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) (s : ℂ) (I : Ideal O) :
+    idealTerm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s I = IdealEuler.weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ) s I := by
+  change idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ I / (Ideal.absNorm I : ℂ)^s =
+    idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ I * CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009 s I
   by_cases hI : I = 0
   · rw [hI, map_zero]
     simp
-  · simp only [CubicEisenstein.fullIdealWeight, hI, ite_false,
+  · simp only [CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009, hI, ite_false,
       Complex.cpow_neg, div_eq_mul_inv]
 
-theorem LFunction_eq_series (χ : Character) {s : ℂ} (hs : 1 < s.re) :
-    LFunction χ s = IdealEuler.series (idealCoeff χ) s := by
-  rw [LFunction_eq_ideal_tsum χ hs]
-  exact tsum_congr (idealTerm_eq_weighted χ s)
+theorem LFunction_eq_series_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (χ : Character) {s : ℂ} (hs : 1 < s.re) :
+    LFunction χ s = IdealEuler.series_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ) s := by
+  rw [LFunction_eq_ideal_tsum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ hs]
+  exact tsum_congr (idealTerm_eq_weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ s)
 
 
 theorem inverseSeries_mul_LFunction (χ : Character) {s : ℂ} (hs : 1 < s.re) :
-    IdealEuler.inverseSeries (idealCoeff χ) s * LFunction χ s = 1 := by
-  rw [LFunction_eq_series χ hs]
-  exact IdealEuler.inverseSeries_mul_series (idealCoeff χ) (idealCoeff_norm_le_one χ) s hs
+    IdealEuler.inverseSeries_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ) s * LFunction χ s = 1 := by
+  rw [LFunction_eq_series_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ hs]
+  exact IdealEuler.inverseSeries_mul_series_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ) (idealCoeff_norm_le_one_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 χ) s hs
 
 
 end SevenEighths.HeckeFamily
@@ -289,49 +291,49 @@ open HeckeFamily
 
 variable {q : ℕ}
 
-def modulus (q : ℕ) : Ideal O := Ideal.span {(q : O)}
+def modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (q : ℕ) : Ideal O := Ideal.span {(q : O)}
 
-theorem modulus_ne_bot [NeZero q] : modulus q ≠ ⊥ := by
-  simpa only [modulus, ne_eq, Ideal.span_singleton_eq_bot] using
+theorem modulus_ne_bot [NeZero q] : modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q ≠ ⊥ := by
+  simpa only [modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010, ne_eq, Ideal.span_singleton_eq_bot] using
     (Nat.cast_ne_zero.mpr (NeZero.ne q) : (q : O) ≠ 0)
 
-theorem quotient_modulus_zero : (q : O ⧸ modulus q) = 0 := by
-  rw [← map_natCast (Ideal.Quotient.mk (modulus q))]
+theorem quotient_modulus_zero : (q : O ⧸ modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) = 0 := by
+  rw [← map_natCast (Ideal.Quotient.mk (modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q))]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
 
 theorem norm_span_dvd (z : O) :
     z ∣ (Ideal.absNorm (Ideal.span {z}) : O) := by
   have h : (Ideal.absNorm (Ideal.span {z}) : ℤ) =
-      ShortDraftLatticeCount.q (ActualEisensteinCoordinates.coords z) := by
-    rw [← ActualEisensteinCubic.qNat_eq_absNorm_span]
-    exact Int.toNat_of_nonneg (ShortDraftLatticeCount.qO_nonneg z)
+      ShortDraftLatticeCount.q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 (ActualEisensteinCoordinates.coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 z) := by
+    rw [← ActualEisensteinCubic.qNat_eq_absNorm_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
+    exact Int.toNat_of_nonneg (ShortDraftLatticeCount.qO_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 z)
   rw [← Int.cast_natCast, h]
-  exact ⟨_, ActualEisensteinCubic.coordinate_norm_eq_mul_conjO z⟩
+  exact ⟨_, ActualEisensteinCubic.coordinate_norm_eq_mul_conjO_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 z⟩
 
 theorem quotient_unit_of_norm_unit (z : O)
     (hz : IsUnit (Ideal.absNorm (Ideal.span {z}) : ZMod q)) :
-    IsUnit (Ideal.Quotient.mk (modulus q) z) := by
+    IsUnit (Ideal.Quotient.mk (modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) z) := by
   have hc := (ZMod.isUnit_iff_coprime _ _).mp hz
-  have hi : IsCoprime (Ideal.absNorm (Ideal.span {z}) : O ⧸ modulus q) (q : O ⧸ modulus q) := by
-    simpa only [map_natCast] using hc.isCoprime.map (Int.castRingHom (O ⧸ modulus q))
+  have hi : IsCoprime (Ideal.absNorm (Ideal.span {z}) : O ⧸ modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) (q : O ⧸ modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) := by
+    simpa only [map_natCast] using hc.isCoprime.map (Int.castRingHom (O ⧸ modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q))
   rw [quotient_modulus_zero, isCoprime_zero_right] at hi
   obtain ⟨w, hw⟩ := norm_span_dvd z
-  have hn : (Ideal.absNorm (Ideal.span {z}) : O ⧸ modulus q) =
-      Ideal.Quotient.mk (modulus q) z * Ideal.Quotient.mk (modulus q) w := by
+  have hn : (Ideal.absNorm (Ideal.span {z}) : O ⧸ modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) =
+      Ideal.Quotient.mk (modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) z * Ideal.Quotient.mk (modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) w := by
     rw [← map_mul, ← hw, map_natCast]
   rw [hn] at hi
   exact isUnit_of_mul_isUnit_left hi
 
-def residue (χ : DirichletCharacter ℂ q) : MulChar (O ⧸ modulus q) ℂ where
-  toFun x := Quotient.liftOn' x (InitialMeanSquare.normCharacter χ) (by
+def residue (χ : DirichletCharacter ℂ q) : MulChar (O ⧸ modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) ℂ where
+  toFun x := Quotient.liftOn' x (InitialMeanSquare.normCharacter_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 χ) (by
     intro a b hab
-    exact CanonicalCoefficientClass.normCharacter_factorsModulo χ a b
-      ((modulus q).quotientRel_def.mp hab))
-  map_one' := (InitialMeanSquare.normCharacter χ).map_one
+    exact CanonicalCoefficientClass.normCharacter_factorsModulo_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 χ a b
+      ((modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q).quotientRel_def.mp hab))
+  map_one' := (InitialMeanSquare.normCharacter_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 χ).map_one
   map_mul' x y := by
     refine Quotient.inductionOn₂' x y ?_
     intro a b
-    exact (InitialMeanSquare.normCharacter χ).map_mul a b
+    exact (InitialMeanSquare.normCharacter_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 χ).map_mul a b
   map_nonunit' x hx := by
     refine Quotient.inductionOn' x (fun z hz => ?_) hx
     change χ (Ideal.absNorm (Ideal.span {z})) = 0
@@ -339,33 +341,33 @@ def residue (χ : DirichletCharacter ℂ q) : MulChar (O ⧸ modulus q) ℂ wher
     exact fun h => hz (quotient_unit_of_norm_unit z h)
 
 @[simp] theorem residue_mk (χ : DirichletCharacter ℂ q) (z : O) :
-    residue χ (Ideal.Quotient.mk (modulus q) z) = χ (Ideal.absNorm (Ideal.span {z})) := rfl
+    residue χ (Ideal.Quotient.mk (modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) z) = χ (Ideal.absNorm (Ideal.span {z})) := rfl
 
 theorem residue_unit_trivial (χ : DirichletCharacter ℂ q) (u : Oˣ) :
-    residue χ (Ideal.Quotient.mk (modulus q) (u : O)) = 1 := by
+    residue χ (Ideal.Quotient.mk (modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) (u : O)) = 1 := by
   rw [residue_mk, Ideal.span_singleton_eq_top.mpr u.isUnit, Ideal.absNorm_top]
   simp
 
 variable [NeZero q]
 
 def character (χ : DirichletCharacter ℂ q) : Character :=
-  Character.ofResidue (modulus q) modulus_ne_bot (residue χ) (residue_unit_trivial χ)
+  Character.ofResidue_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 (modulus_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 q) modulus_ne_bot (residue χ) (residue_unit_trivial χ)
 
 @[simp] theorem elementCoeff_character (χ : DirichletCharacter ℂ q) (z : O) :
     elementCoeff (character χ) z = χ (Ideal.absNorm (Ideal.span {z})) := rfl
 
 theorem idealCoeff_character (χ : DirichletCharacter ℂ q) (I : Ideal O) (hI : I ≠ 0) :
-    idealCoeff (character χ) I = χ (Ideal.absNorm I) := by
-  rw [← ConcretePrimeRowBridge.span_idealGenerator I]
-  rw [idealCoeff_span _ (ConcretePrimeRowBridge.idealGenerator_ne_zero I hI),
-    elementCoeff_character, ConcretePrimeRowBridge.span_idealGenerator]
+    idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (character χ) I = χ (Ideal.absNorm I) := by
+  rw [← ConcretePrimeRowBridge.span_idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 I]
+  rw [idealCoeff_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 _ (ConcretePrimeRowBridge.idealGenerator_ne_zero_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009 I hI),
+    elementCoeff_character, ConcretePrimeRowBridge.span_idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008]
 
 theorem moebius_idealCoeff_character (χ : DirichletCharacter ℂ q) (I : Ideal O) :
-    (UniqueFactorizationMonoid.moebius I : ℂ) * idealCoeff (character χ) I =
-      ShortDraftHeckeBridge.baseChangeWeight χ I := by
+    (UniqueFactorizationMonoid.moebius I : ℂ) * idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (character χ) I =
+      ShortDraftHeckeBridge.baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ I := by
   by_cases hI : I = 0
   · subst I
-    unfold ShortDraftHeckeBridge.baseChangeWeight
+    unfold ShortDraftHeckeBridge.baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003
     rw [UniqueFactorizationMonoid.moebius_zero]
     simp
   · rw [idealCoeff_character χ I hI]
@@ -373,32 +375,32 @@ theorem moebius_idealCoeff_character (χ : DirichletCharacter ℂ q) (I : Ideal 
 
 theorem inverseSeries_eq_pairInverse_LSeries (χ : DirichletCharacter ℂ q)
     {s : ℂ} (hs : 1 < s.re) :
-    IdealEuler.inverseSeries (idealCoeff (character χ)) s =
-      LSeries (ShortDraftHeckeBridge.pairInverseCoeff χ (ShortDraftHeckeBridge.baseChangeChar χ)) s := by
-  rw [IdealEuler.inverseSeries]
+    IdealEuler.inverseSeries_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (character χ)) s =
+      LSeries (ShortDraftHeckeBridge.pairInverseCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (ShortDraftHeckeBridge.baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ)) s := by
+  rw [IdealEuler.inverseSeries_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010]
   have ht (I : Ideal O) : (UniqueFactorizationMonoid.moebius I : ℂ) *
-      IdealEuler.weighted (idealCoeff (character χ)) s I =
-      ShortDraftHeckeBridge.baseChangeWeight χ I * CubicEisenstein.fullIdealWeight s I := by
+      IdealEuler.weighted_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (character χ)) s I =
+      ShortDraftHeckeBridge.baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ I * CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009 s I := by
     change (UniqueFactorizationMonoid.moebius I : ℂ) *
-      (idealCoeff (character χ) I * CubicEisenstein.fullIdealWeight s I) = _
+      (idealCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0010 (character χ) I * CubicEisenstein.fullIdealWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0009 s I) = _
     rw [← mul_assoc, moebius_idealCoeff_character]
   simp_rw [ht]
   rw [SmoothMobiusCorrection.idealDirichlet_eq_LSeries _
     (ConcretePrimeRowBridge.baseChangeWeight_norm_le_one χ) s hs]
   exact ShortDraftHeckeBridge.normFiber_LSeries_eq_pair_inverse χ
-    (ShortDraftHeckeBridge.baseChangeChar χ) _
+    (ShortDraftHeckeBridge.baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) _
     (ShortDraftHeckeBridge.normFiberCoeff_baseChange_eq_pairInverseCoeff χ) s
 
 theorem LFunction_eq_dirichlet_product_right (χ : DirichletCharacter ℂ q)
     {s : ℂ} (hs : 1 < s.re) :
     LFunction (character χ) s = χ.LFunction s *
-      (ShortDraftHeckeBridge.baseChangeChar χ).LFunction s := by
+      (ShortDraftHeckeBridge.baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ).LFunction s := by
   have hH := inverseSeries_mul_LFunction (character χ) hs
   have hD := ShortDraftHeckeBridge.pair_inverse_euler_identity χ
-    (ShortDraftHeckeBridge.baseChangeChar χ) s hs
+    (ShortDraftHeckeBridge.baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) s hs
   rw [inverseSeries_eq_pairInverse_LSeries χ hs] at hH
-  have hne : LSeries (ShortDraftHeckeBridge.pairInverseCoeff χ
-      (ShortDraftHeckeBridge.baseChangeChar χ)) s ≠ 0 := by
+  have hne : LSeries (ShortDraftHeckeBridge.pairInverseCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ
+      (ShortDraftHeckeBridge.baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ)) s ≠ 0 := by
     intro h
     rw [h, zero_mul] at hH
     exact zero_ne_one hH
@@ -408,7 +410,7 @@ theorem LFunction_eq_dirichlet_product_right (χ : DirichletCharacter ℂ q)
 theorem LFunction_eq_dirichlet_product (χ : DirichletCharacter ℂ q)
     {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) :
     LFunction (character χ) s = χ.LFunction s *
-      (ShortDraftHeckeBridge.baseChangeChar χ).LFunction s := by
+      (ShortDraftHeckeBridge.baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ).LFunction s := by
   let U : Set ℂ := {0,1}ᶜ
   have hU : IsOpen U := (Set.toFinite ({0,1} : Set ℂ)).isClosed.isOpen_compl
   have hpc : IsPreconnected U :=
@@ -418,7 +420,7 @@ theorem LFunction_eq_dirichlet_product (χ : DirichletCharacter ℂ q)
   have htwo : (2 : ℂ) ∈ U := by norm_num [U]
   apply AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq (𝕜 := ℂ)
     (f := LFunction (character χ))
-    (g := fun z => χ.LFunction z * (ShortDraftHeckeBridge.baseChangeChar χ).LFunction z)
+    (g := fun z => χ.LFunction z * (ShortDraftHeckeBridge.baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ).LFunction z)
     _ _ hpc htwo _ hmem
   · apply DifferentiableOn.analyticOnNhd _ hU
     intro z hz
@@ -429,7 +431,7 @@ theorem LFunction_eq_dirichlet_product (χ : DirichletCharacter ℂ q)
     have hz' : z ≠ 1 := by simp only [U, Set.mem_compl_iff, Set.mem_insert_iff,
       Set.mem_singleton_iff, not_or] at hz; exact hz.2
     exact ((χ.differentiableAt_LFunction z (Or.inl hz')).mul
-      ((ShortDraftHeckeBridge.baseChangeChar χ).differentiableAt_LFunction z
+      ((ShortDraftHeckeBridge.baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ).differentiableAt_LFunction z
         (Or.inl hz'))).differentiableWithinAt
   · filter_upwards [(Complex.isOpen_re_gt 1).mem_nhds
       (by norm_num : (1 : ℝ) < (2 : ℂ).re)] with z hz

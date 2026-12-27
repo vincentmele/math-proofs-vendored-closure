@@ -6,6 +6,8 @@ By abcdefg, published 2026-10-12 12:41 UTC.
 Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
   (This bundle is dated 2026-10-12 12:41 UTC.)
 Mechanical edits: this comment only. Otherwise the bundle, byte for byte.
+Renamed on 2026-12-27 (duplicate names; the owner's decision of that day): 177 occurrences of 25 constants of the PNT_Kadiri_HeckeBridge bundles, 12 of them declared here, given the suffix `_vendored_<bundle>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Definitions.Def_HeckeSevenEighths
 import Definitions.Def_PNT_Kadiri_HeckeBridge_433_0007
@@ -53,7 +55,7 @@ open scoped Topology
 namespace ShortDraftHeckeBridge
 
 theorem chiMinusThree_mod_one (n : ℕ) (h : n % 3 = 1) :
-    chiMinusThree n = 1 := by
+    chiMinusThree_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n = 1 := by
   have hc : (n : ZMod 3) = 1 := by
     calc
       (n : ZMod 3) = ((n % 3 : ℕ) : ZMod 3) := by simp
@@ -63,20 +65,20 @@ theorem chiMinusThree_mod_one (n : ℕ) (h : n % 3 = 1) :
   simp
 
 theorem chiMinusThree_mod_two (n : ℕ) (h : n % 3 = 2) :
-    chiMinusThree n = -1 := by
+    chiMinusThree_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n = -1 := by
   have hc : (n : ZMod 3) = 2 := by
     calc
       (n : ZMod 3) = ((n % 3 : ℕ) : ZMod 3) := by simp
       _ = 2 := by rw [h]; simp
   change ((quadraticChar (ZMod 3) (n : ZMod 3) : ℤ) : ℂ) = -1
   rw [hc]
-  change chiMinusThree (2 : ℕ) = -1
+  change chiMinusThree_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (2 : ℕ) = -1
   exact chiMinusThree_two
 
 
 private theorem invCharAF_prime_pow_ge_two {q : ℕ}
     (χ : DirichletCharacter ℂ q) {p j : ℕ} (hp : p.Prime) (hj : 2 ≤ j) :
-    invCharAF χ (p ^ j) = 0 := by
+    invCharAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (p ^ j) = 0 := by
   rw [invCharAF_apply χ (pow_ne_zero j hp.ne_zero),
     ArithmeticFunction.moebius_apply_prime_pow hp (by omega)]
   simp [show j ≠ 1 by omega]
@@ -84,10 +86,10 @@ private theorem invCharAF_prime_pow_ge_two {q : ℕ}
 theorem pairAF_prime_pow_ge_three {q r : ℕ}
     (χ : DirichletCharacter ℂ q) (ψ : DirichletCharacter ℂ r)
     {p k : ℕ} (hp : p.Prime) (hk : 3 ≤ k) :
-    pairAF χ ψ (p ^ k) = 0 := by
-  rw [pairAF, ArithmeticFunction.mul_apply]
+    pairAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ ψ (p ^ k) = 0 := by
+  rw [pairAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003, ArithmeticFunction.mul_apply]
   conv_lhs => rw [Nat.sum_divisorsAntidiagonal
-    (fun a b => invCharAF χ a * invCharAF ψ b)]
+    (fun a b => invCharAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ a * invCharAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 ψ b)]
   rw [Nat.sum_divisors_prime_pow hp]
   apply Finset.sum_eq_zero
   intro i hi
@@ -104,31 +106,31 @@ theorem pairAF_prime_pow_ge_three {q r : ℕ}
   · have hki : 2 ≤ k - i := by omega
     rw [invCharAF_prime_pow_ge_two ψ hp hki, mul_zero]
 
-private instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0008_1 : IsCyclotomicExtension {3} ℚ ActualEisensteinSieve.K :=
+private instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0008_1 : IsCyclotomicExtension {3} ℚ ActualEisensteinSieve.K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 :=
   CyclotomicField.isCyclotomicExtension 3 ℚ
 
-private theorem base_ring_rank_two : Module.finrank ℤ O = 2 := by
-  rw [NumberField.RingOfIntegers.rank ActualEisensteinSieve.K,
-    IsCyclotomicExtension.Rat.finrank 3 ActualEisensteinSieve.K]
+private theorem base_ring_rank_two : Module.finrank ℤ O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 = 2 := by
+  rw [NumberField.RingOfIntegers.rank ActualEisensteinSieve.K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001,
+    IsCyclotomicExtension.Rat.finrank 3 ActualEisensteinSieve.K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001]
   decide
 
 theorem baseChangeWeight_zero_of_norm_prime_pow_ge_three {q p k : ℕ}
     (χ : DirichletCharacter ℂ q) (hp : p.Prime) (hk : 3 ≤ k)
-    (I : Ideal O) (hI : Ideal.absNorm I = p ^ k) :
-    baseChangeWeight χ I = 0 := by
+    (I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003) (hI : Ideal.absNorm I = p ^ k) :
+    baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ I = 0 := by
   by_cases hμ : UniqueFactorizationMonoid.moebius I = 0
-  · simp [baseChangeWeight, hμ]
+  · simp [baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003, hμ]
   have hsq : Squarefree I := by
     by_contra hnsq
     exact hμ (UniqueFactorizationMonoid.moebius_of_not_squarefree hnsq)
-  have hmem : ((p ^ k : ℕ) : O) ∈ I := by
+  have hmem : ((p ^ k : ℕ) : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003) ∈ I := by
     simpa only [hI] using Ideal.absNorm_mem I
-  have hspanle : Ideal.span {((p : O) ^ k)} ≤ I :=
+  have hspanle : Ideal.span {((p : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003) ^ k)} ≤ I :=
     (Ideal.span_singleton_le_iff_mem I).mpr (by simpa using hmem)
-  have hpowdiv : I ∣ (Ideal.span {(p : O)}) ^ k := by
+  have hpowdiv : I ∣ (Ideal.span {(p : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003)}) ^ k := by
     rw [Ideal.span_singleton_pow]
     exact Ideal.dvd_iff_le.mpr hspanle
-  have hdiv : I ∣ Ideal.span {(p : O)} :=
+  have hdiv : I ∣ Ideal.span {(p : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003)} :=
     (hsq.dvd_pow_iff_dvd (by omega : k ≠ 0)).mp hpowdiv
   have hnormdiv := map_dvd Ideal.absNorm hdiv
   rw [hI, Ideal.absNorm_span_natCast, base_ring_rank_two] at hnormdiv
@@ -137,9 +139,9 @@ theorem baseChangeWeight_zero_of_norm_prime_pow_ge_three {q p k : ℕ}
 
 theorem normFiberCoeff_baseChangeWeight_prime_pow_ge_three {q p k : ℕ}
     (χ : DirichletCharacter ℂ q) (hp : p.Prime) (hk : 3 ≤ k) :
-    normFiberCoeff (baseChangeWeight χ) (p ^ k) = 0 := by
+    normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) (p ^ k) = 0 := by
   classical
-  unfold normFiberCoeff
+  unfold normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003
   apply Finset.sum_eq_zero
   intro I hI
   have hnorm : Ideal.absNorm I = p ^ k := by simpa using hI
@@ -147,10 +149,10 @@ theorem normFiberCoeff_baseChangeWeight_prime_pow_ge_three {q p k : ℕ}
 
 theorem normFiberCoeff_eq_pairAF_prime_pow_ge_three {q p k : ℕ}
     (χ : DirichletCharacter ℂ q) (hp : p.Prime) (hk : 3 ≤ k) :
-    normFiberCoeff (baseChangeWeight χ) (p ^ k) =
-      pairAF χ (baseChangeChar χ) (p ^ k) := by
+    normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) (p ^ k) =
+      pairAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) (p ^ k) := by
   rw [normFiberCoeff_baseChangeWeight_prime_pow_ge_three χ hp hk,
-    pairAF_prime_pow_ge_three χ (baseChangeChar χ) hp hk]
+    pairAF_prime_pow_ge_three χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) hp hk]
 
 theorem char_prime_zero_of_dvd_level {q p : ℕ}
     (χ : DirichletCharacter ℂ q) (hp : p.Prime) (hd : p ∣ q) :
@@ -164,9 +166,9 @@ theorem char_prime_zero_of_dvd_level {q p : ℕ}
 
 theorem baseChangeChar_prime_zero_of_dvd_q {q p : ℕ}
     (χ : DirichletCharacter ℂ q) (hp : p.Prime) (hd : p ∣ q) :
-    baseChangeChar χ p = 0 := by
+    baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ p = 0 := by
   have hd' : p ∣ q * 3 := dvd_mul_of_dvd_left hd 3
-  exact char_prime_zero_of_dvd_level (baseChangeChar χ) hp hd'
+  exact char_prime_zero_of_dvd_level (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) hp hd'
 
 end ShortDraftHeckeBridge
 
@@ -201,32 +203,32 @@ end NormSplitArithmetic
 
 namespace NormFiberCRT
 
-abbrev O := ActualEisensteinSieve.O
-abbrev K := ActualEisensteinSieve.K
+abbrev O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := ActualEisensteinSieve.O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001
+abbrev K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := ActualEisensteinSieve.K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001
 
-private instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0008_2 : IsCyclotomicExtension {3} ℚ K :=
+private instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0008_2 : IsCyclotomicExtension {3} ℚ K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 :=
   CyclotomicField.isCyclotomicExtension 3 ℚ
 
-private theorem ring_rank_two : Module.finrank ℤ O = 2 := by
-  rw [NumberField.RingOfIntegers.rank K,
-    IsCyclotomicExtension.Rat.finrank 3 K]
+private theorem ring_rank_two : Module.finrank ℤ O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 = 2 := by
+  rw [NumberField.RingOfIntegers.rank K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008,
+    IsCyclotomicExtension.Rat.finrank 3 K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008]
   decide
 
-theorem ideal_eq_factors (I : Ideal O) (m n : ℕ)
+theorem ideal_eq_factors (I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) (m n : ℕ)
     (hcop : m.Coprime n) (hI : Ideal.absNorm I = m * n) :
-    I = (I ⊔ Ideal.span {(m : O)}) * (I ⊔ Ideal.span {(n : O)}) := by
-  let A : Ideal O := Ideal.span {(m : O)}
-  let B : Ideal O := Ideal.span {(n : O)}
-  have hcast : IsCoprime (m : O) (n : O) := by
+    I = (I ⊔ Ideal.span {(m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}) * (I ⊔ Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}) := by
+  let A : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := Ideal.span {(m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}
+  let B : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}
+  have hcast : IsCoprime (m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) (n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) := by
     simpa only [map_natCast] using
-      (Nat.Coprime.isCoprime hcop).map (Int.castRingHom O)
+      (Nat.Coprime.isCoprime hcop).map (Int.castRingHom O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)
   have hAB : A ⊔ B = ⊤ := by
     exact Ideal.isCoprime_iff_sup_eq.mp
-      ((Ideal.isCoprime_span_singleton_iff (m : O) (n : O)).mpr hcast)
-  have hmnmem : ((m * n : ℕ) : O) ∈ I := by
+      ((Ideal.isCoprime_span_singleton_iff (m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) (n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)).mpr hcast)
+  have hmnmem : ((m * n : ℕ) : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) ∈ I := by
     simpa only [hI] using Ideal.absNorm_mem I
   have hABle : A * B ≤ I := by
-    change Ideal.span {(m : O)} * Ideal.span {(n : O)} ≤ I
+    change Ideal.span {(m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)} * Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)} ≤ I
     rw [Ideal.span_singleton_mul_span_singleton]
     exact (Ideal.span_singleton_le_iff_mem I).mpr (by simpa using hmnmem)
   have hJcop : (I ⊔ A) ⊔ (I ⊔ B) = ⊤ := by
@@ -240,18 +242,18 @@ theorem ideal_eq_factors (I : Ideal O) (m n : ℕ)
     exact sup_le (sup_le Ideal.mul_le_left Ideal.mul_le_left)
       (sup_le Ideal.mul_le_right hABle)
 
-theorem ideal_factor_norms (I : Ideal O) (m n : ℕ)
+theorem ideal_factor_norms (I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) (m n : ℕ)
     (hcop : m.Coprime n) (hI : Ideal.absNorm I = m * n) :
-    Ideal.absNorm (I ⊔ Ideal.span {(m : O)}) = m ∧
-      Ideal.absNorm (I ⊔ Ideal.span {(n : O)}) = n := by
-  have hAm : Ideal.absNorm (Ideal.span {(m : O)}) = m ^ 2 := by
+    Ideal.absNorm (I ⊔ Ideal.span {(m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}) = m ∧
+      Ideal.absNorm (I ⊔ Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}) = n := by
+  have hAm : Ideal.absNorm (Ideal.span {(m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}) = m ^ 2 := by
     rw [Ideal.absNorm_span_natCast, ring_rank_two]
-  have hBn : Ideal.absNorm (Ideal.span {(n : O)}) = n ^ 2 := by
+  have hBn : Ideal.absNorm (Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}) = n ^ 2 := by
     rw [Ideal.absNorm_span_natCast, ring_rank_two]
-  have hmdiv : Ideal.absNorm (I ⊔ Ideal.span {(m : O)}) ∣ m ^ 2 := by
+  have hmdiv : Ideal.absNorm (I ⊔ Ideal.span {(m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}) ∣ m ^ 2 := by
     rw [← hAm]
     exact Ideal.absNorm_dvd_absNorm_of_le le_sup_right
-  have hndiv : Ideal.absNorm (I ⊔ Ideal.span {(n : O)}) ∣ n ^ 2 := by
+  have hndiv : Ideal.absNorm (I ⊔ Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}) ∣ n ^ 2 := by
     rw [← hBn]
     exact Ideal.absNorm_dvd_absNorm_of_le le_sup_right
   have hprod := congrArg Ideal.absNorm (ideal_eq_factors I m n hcop hI)
@@ -262,30 +264,30 @@ end NormFiberCRT
 
 namespace NormFiberMult
 
-abbrev O := ActualEisensteinSieve.O
+abbrev O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := ActualEisensteinSieve.O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001
 
-private theorem ideal_sup_span_norm_left (I J : Ideal O) (m n : ℕ)
+private theorem ideal_sup_span_norm_left (I J : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) (m n : ℕ)
     (hcop : m.Coprime n) (hI : Ideal.absNorm I = m)
     (hJ : Ideal.absNorm J = n) :
-    I * J ⊔ Ideal.span {(m : O)} = I := by
-  let A : Ideal O := Ideal.span {(m : O)}
+    I * J ⊔ Ideal.span {(m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)} = I := by
+  let A : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := Ideal.span {(m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}
   have hmI : A ≤ I := by
     apply (Ideal.span_singleton_le_iff_mem _).mpr
     simpa only [hI] using Ideal.absNorm_mem I
-  have hnJ : (n : O) ∈ J := by
+  have hnJ : (n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) ∈ J := by
     simpa only [hJ] using Ideal.absNorm_mem J
-  have hnspan : Ideal.span {(n : O)} ≤ J :=
+  have hnspan : Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)} ≤ J :=
     (Ideal.span_singleton_le_iff_mem _).mpr hnJ
-  have hcast : IsCoprime (m : O) (n : O) := by
+  have hcast : IsCoprime (m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) (n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) := by
     simpa only [map_natCast] using
-      (Nat.Coprime.isCoprime hcop).map (Int.castRingHom O)
-  have hAB : A ⊔ Ideal.span {(n : O)} = ⊤ := by
+      (Nat.Coprime.isCoprime hcop).map (Int.castRingHom O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)
+  have hAB : A ⊔ Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)} = ⊤ := by
     exact Ideal.isCoprime_iff_sup_eq.mp
-      ((Ideal.isCoprime_span_singleton_iff (m : O) (n : O)).mpr hcast)
+      ((Ideal.isCoprime_span_singleton_iff (m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) (n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)).mpr hcast)
   have hJA : J ⊔ A = ⊤ := by
     apply top_unique
     calc
-      ⊤ = A ⊔ Ideal.span {(n : O)} := hAB.symm
+      ⊤ = A ⊔ Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)} := hAB.symm
       _ ≤ J ⊔ A := sup_le le_sup_right (hnspan.trans le_sup_left)
   apply le_antisymm
   · exact sup_le Ideal.mul_le_left hmI
@@ -295,27 +297,27 @@ private theorem ideal_sup_span_norm_left (I J : Ideal O) (m n : ℕ)
       _ ≤ I * J ⊔ A := sup_le le_sup_left
         (Ideal.mul_le_right.trans le_sup_right)
 
-private theorem ideal_sup_span_norm_right (I J : Ideal O) (m n : ℕ)
+private theorem ideal_sup_span_norm_right (I J : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) (m n : ℕ)
     (hcop : m.Coprime n) (hI : Ideal.absNorm I = m)
     (hJ : Ideal.absNorm J = n) :
-    I * J ⊔ Ideal.span {(n : O)} = J := by
+    I * J ⊔ Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)} = J := by
   simpa only [mul_comm] using
     ideal_sup_span_norm_left J I n m hcop.symm hJ hI
 
-theorem weighted_norm_fiber_mul (weight : Ideal O → ℂ)
-    (hweight : ∀ I J : Ideal O,
+theorem weighted_norm_fiber_mul (weight : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 → ℂ)
+    (hweight : ∀ I J : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008,
       (Ideal.absNorm I).Coprime (Ideal.absNorm J) →
       weight (I * J) = weight I * weight J)
     (m n : ℕ) (hcop : m.Coprime n) :
-    (∑ K ∈ (Ideal.finite_setOfPred_absNorm_eq (S := O) (m * n)).toFinset,
+    (∑ K ∈ (Ideal.finite_setOfPred_absNorm_eq (S := O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) (m * n)).toFinset,
        weight K) =
-    (∑ I ∈ (Ideal.finite_setOfPred_absNorm_eq (S := O) m).toFinset,
+    (∑ I ∈ (Ideal.finite_setOfPred_absNorm_eq (S := O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) m).toFinset,
        weight I) *
-    (∑ J ∈ (Ideal.finite_setOfPred_absNorm_eq (S := O) n).toFinset,
+    (∑ J ∈ (Ideal.finite_setOfPred_absNorm_eq (S := O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) n).toFinset,
        weight J) := by
-  let F (k : ℕ) : Finset (Ideal O) :=
-    (Ideal.finite_setOfPred_absNorm_eq (S := O) k).toFinset
-  have hmem (k : ℕ) (I : Ideal O) : I ∈ F k ↔ Ideal.absNorm I = k := by
+  let F (k : ℕ) : Finset (Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) :=
+    (Ideal.finite_setOfPred_absNorm_eq (S := O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) k).toFinset
+  have hmem (k : ℕ) (I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) : I ∈ F k ↔ Ideal.absNorm I = k := by
     simp [F]
   change (∑ K ∈ F (m * n), weight K) =
     (∑ I ∈ F m, weight I) * (∑ J ∈ F n, weight J)
@@ -323,8 +325,8 @@ theorem weighted_norm_fiber_mul (weight : Ideal O → ℂ)
     (∑ K ∈ F (m * n), weight K) =
         ∑ p ∈ (F m).product (F n), weight (p.1 * p.2) := by
       refine Finset.sum_bij'
-        (fun K _ => (K ⊔ Ideal.span {(m : O)},
-                     K ⊔ Ideal.span {(n : O)}))
+        (fun K _ => (K ⊔ Ideal.span {(m : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)},
+                     K ⊔ Ideal.span {(n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008)}))
         (fun p _ => p.1 * p.2) ?_ ?_ ?_ ?_ ?_
       · intro K hK
         have hKnorm : Ideal.absNorm K = m * n := (hmem _ _).mp hK
@@ -365,26 +367,26 @@ namespace ShortDraftHeckeBridge
 
 theorem baseChange_normFiber_mul {q : ℕ}
     (χ : DirichletCharacter ℂ q) (m n : ℕ) (hcop : m.Coprime n) :
-    normFiberCoeff (baseChangeWeight χ) (m * n) =
-      normFiberCoeff (baseChangeWeight χ) m *
-        normFiberCoeff (baseChangeWeight χ) n := by
-  exact NormFiberMult.weighted_norm_fiber_mul (baseChangeWeight χ)
+    normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) (m * n) =
+      normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) m *
+        normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) n := by
+  exact NormFiberMult.weighted_norm_fiber_mul (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ)
     (fun I J h => baseChangeWeight_mul_of_coprime_norms χ I J h) m n hcop
 
 theorem normFiberCoeff_baseChangeWeight_one {q : ℕ}
     (χ : DirichletCharacter ℂ q) :
-    normFiberCoeff (baseChangeWeight χ) 1 = 1 := by
+    normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) 1 = 1 := by
   have hsingle :
-      (Ideal.finite_setOfPred_absNorm_eq (S := O) 1).toFinset = {⊤} := by
+      (Ideal.finite_setOfPred_absNorm_eq (S := O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003) 1).toFinset = {⊤} := by
     ext I
     simp [Ideal.absNorm_eq_one_iff]
-  unfold normFiberCoeff
+  unfold normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003
   rw [hsingle]
-  simp [baseChangeWeight, ← Ideal.one_eq_top]
+  simp [baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003, ← Ideal.one_eq_top]
 
 theorem baseChange_normFiber_isMultiplicative {q : ℕ}
     (χ : DirichletCharacter ℂ q) :
-    (toArithmeticFunction (normFiberCoeff (baseChangeWeight χ))).IsMultiplicative := by
+    (toArithmeticFunction (normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ))).IsMultiplicative := by
   constructor
   · simp [toArithmeticFunction, normFiberCoeff_baseChangeWeight_one]
   · intro m n hcop
@@ -397,7 +399,7 @@ theorem baseChange_normFiber_isMultiplicative {q : ℕ}
 
 theorem baseChangeChar_prime_apply {q p : ℕ}
     (χ : DirichletCharacter ℂ q) (hp : p.Prime) :
-    baseChangeChar χ p = χ p * chiMinusThree p := by
+    baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ p = χ p * chiMinusThree_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 p := by
   by_cases hq : p ∣ q
   · rw [baseChangeChar_prime_zero_of_dvd_q χ hp hq,
       char_prime_zero_of_dvd_level χ hp hq, zero_mul]
@@ -419,8 +421,8 @@ theorem baseChangeChar_prime_apply {q p : ℕ}
 
 theorem normFiberCoeff_eq_pairAF_prime {q p : ℕ}
     (χ : DirichletCharacter ℂ q) (hp : p.Prime) :
-    normFiberCoeff (baseChangeWeight χ) p =
-      pairAF χ (baseChangeChar χ) p := by
+    normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) p =
+      pairAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) p := by
   have hlt : p % 3 < 3 := Nat.mod_lt p (by decide)
   have hcase : p % 3 = 0 ∨ p % 3 = 1 ∨ p % 3 = 2 := by omega
   rcases hcase with h0 | h1 | h2
@@ -431,20 +433,20 @@ theorem normFiberCoeff_eq_pairAF_prime {q p : ℕ}
       · exact h3.symm
     subst p
     rw [local_ramified_three χ,
-      pairAF_prime χ (baseChangeChar χ) (by decide),
+      pairAF_prime χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) (by decide),
       baseChangeChar_three χ]
     ring_nf
-  · rw [local_split_p χ hp h1, pairAF_prime χ (baseChangeChar χ) hp,
+  · rw [local_split_p χ hp h1, pairAF_prime χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) hp,
       baseChangeChar_prime_apply χ hp, chiMinusThree_mod_one p h1]
     ring
-  · rw [local_inert_p χ hp h2, pairAF_prime χ (baseChangeChar χ) hp,
+  · rw [local_inert_p χ hp h2, pairAF_prime χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) hp,
       baseChangeChar_prime_apply χ hp, chiMinusThree_mod_two p h2]
     ring
 
 theorem normFiberCoeff_eq_pairAF_prime_sq {q p : ℕ}
     (χ : DirichletCharacter ℂ q) (hp : p.Prime) :
-    normFiberCoeff (baseChangeWeight χ) (p ^ 2) =
-      pairAF χ (baseChangeChar χ) (p ^ 2) := by
+    normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) (p ^ 2) =
+      pairAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) (p ^ 2) := by
   have hlt : p % 3 < 3 := Nat.mod_lt p (by decide)
   have hcase : p % 3 = 0 ∨ p % 3 = 1 ∨ p % 3 = 2 := by omega
   rcases hcase with h0 | h1 | h2
@@ -454,18 +456,18 @@ theorem normFiberCoeff_eq_pairAF_prime_sq {q p : ℕ}
       · norm_num at h1'
       · exact h3.symm
     subst p
-    have h3 : pairAF χ (baseChangeChar χ) 9 =
-        χ (3 : ℕ) * baseChangeChar χ (3 : ℕ) := by
+    have h3 : pairAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) 9 =
+        χ (3 : ℕ) * baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ (3 : ℕ) := by
       simpa only [show (3 : ℕ) ^ 2 = 9 by norm_num] using
-        (pairAF_prime_sq χ (baseChangeChar χ) (by decide : Nat.Prime 3))
+        (pairAF_prime_sq χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) (by decide : Nat.Prime 3))
     rw [show (3 : ℕ) ^ 2 = 9 by norm_num, local_ramified_nine χ,
       h3, baseChangeChar_three χ]
     ring
-  · rw [local_split_p_sq χ hp h1, pairAF_prime_sq χ (baseChangeChar χ) hp,
+  · rw [local_split_p_sq χ hp h1, pairAF_prime_sq χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) hp,
       baseChangeChar_prime_apply χ hp, chiMinusThree_mod_one p h1]
     simp only [map_pow]
     ring
-  · rw [local_inert_p_sq χ hp h2, pairAF_prime_sq χ (baseChangeChar χ) hp,
+  · rw [local_inert_p_sq χ hp h2, pairAF_prime_sq χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) hp,
       baseChangeChar_prime_apply χ hp, chiMinusThree_mod_two p h2]
     simp only [map_pow]
     ring
@@ -473,35 +475,35 @@ theorem normFiberCoeff_eq_pairAF_prime_sq {q p : ℕ}
 theorem normFiberCoeff_eq_pairInverseCoeff_of_local
     {q : ℕ} (χ : DirichletCharacter ℂ q)
     (hprime : ∀ p : ℕ, p.Prime →
-      normFiberCoeff (baseChangeWeight χ) p = pairAF χ (baseChangeChar χ) p)
+      normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) p = pairAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) p)
     (hprimeSq : ∀ p : ℕ, p.Prime →
-      normFiberCoeff (baseChangeWeight χ) (p ^ 2) =
-        pairAF χ (baseChangeChar χ) (p ^ 2))
+      normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) (p ^ 2) =
+        pairAF_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) (p ^ 2))
     (n : ℕ) (hn : n ≠ 0) :
-    normFiberCoeff (baseChangeWeight χ) n =
-      pairInverseCoeff χ (baseChangeChar χ) n := by
-  apply normFiber_eq_pair_of_prime_powers χ (baseChangeChar χ)
-    (baseChangeWeight χ) (baseChange_normFiber_isMultiplicative χ) ?_ n hn
+    normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) n =
+      pairInverseCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) n := by
+  apply normFiber_eq_pair_of_prime_powers χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ)
+    (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) (baseChange_normFiber_isMultiplicative χ) ?_ n hn
   intro p k hp
   by_cases hk0 : k = 0
   · simpa [hk0] using
       (baseChange_normFiber_isMultiplicative χ).map_one.trans
-        ((pairAF_mult χ (baseChangeChar χ)).map_one).symm
+        ((pairAF_mult χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ)).map_one).symm
   by_cases hk1 : k = 1
   · simpa [hk1, toArithmeticFunction, hp.ne_zero] using hprime p hp
   by_cases hk2 : k = 2
   · simpa [hk2, toArithmeticFunction, hp.ne_zero] using hprimeSq p hp
   have hk3 : 3 ≤ k := by omega
   change (if p ^ k = 0 then (0 : ℂ) else
-    normFiberCoeff (baseChangeWeight χ) (p ^ k)) = _
+    normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) (p ^ k)) = _
   rw [if_neg (pow_ne_zero k hp.ne_zero)]
   exact normFiberCoeff_eq_pairAF_prime_pow_ge_three χ hp hk3
 
 theorem normFiberCoeff_baseChange_eq_pairInverseCoeff
     {q : ℕ} (χ : DirichletCharacter ℂ q)
     (n : ℕ) (hn : n ≠ 0) :
-    normFiberCoeff (baseChangeWeight χ) n =
-      pairInverseCoeff χ (baseChangeChar χ) n := by
+    normFiberCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ) n =
+      pairInverseCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ (baseChangeChar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 χ) n := by
   exact normFiberCoeff_eq_pairInverseCoeff_of_local χ
     (fun p hp => normFiberCoeff_eq_pairAF_prime χ hp)
     (fun p hp => normFiberCoeff_eq_pairAF_prime_sq χ hp) n hn
@@ -565,31 +567,31 @@ section
 
 open ActualEisensteinCubic ShortDraftHeckeBridge
 
-abbrev K := CyclotomicField 3 ℚ
-abbrev O := NumberField.RingOfIntegers K
+abbrev K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := CyclotomicField 3 ℚ
+abbrev O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := NumberField.RingOfIntegers K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008
 
-instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0008_3 : IsCyclotomicExtension {3} ℚ K :=
+instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0008_3 : IsCyclotomicExtension {3} ℚ K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 :=
   CyclotomicField.isCyclotomicExtension 3 ℚ
 
-instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0008_4 : IsPrincipalIdealRing O :=
-  IsCyclotomicExtension.Rat.three_pid K
+instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0008_4 : IsPrincipalIdealRing O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 :=
+  IsCyclotomicExtension.Rat.three_pid K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008
 
-noncomputable def idealGenerator (I : Ideal O) : O :=
+noncomputable def idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 (I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 :=
   Submodule.IsPrincipal.generator I
 
-theorem span_idealGenerator (I : Ideal O) :
-    Ideal.span {idealGenerator I} = I := by
+theorem span_idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 (I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) :
+    Ideal.span {idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 I} = I := by
   exact Submodule.IsPrincipal.span_singleton_generator I
 
-theorem idealGenerator_injective : Function.Injective idealGenerator := by
+theorem idealGenerator_injective_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 : Function.Injective idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := by
   intro I J h
   calc
-    I = Ideal.span {idealGenerator I} := (span_idealGenerator I).symm
-    _ = Ideal.span {idealGenerator J} := by rw [h]
-    _ = J := span_idealGenerator J
+    I = Ideal.span {idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 I} := (span_idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 I).symm
+    _ = Ideal.span {idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 J} := by rw [h]
+    _ = J := span_idealGenerator_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 J
 
 
-private theorem idealMoebius_norm_le_one (I : Ideal O) :
+private theorem idealMoebius_norm_le_one (I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) :
     ‖((UniqueFactorizationMonoid.moebius I : ℤ) : ℂ)‖ ≤ 1 := by
   classical
   by_cases h : Squarefree I
@@ -599,9 +601,9 @@ private theorem idealMoebius_norm_le_one (I : Ideal O) :
     simp
 
 theorem baseChangeWeight_norm_le_one {q : ℕ}
-    (χ : DirichletCharacter ℂ q) (I : Ideal O) :
-    ‖baseChangeWeight χ I‖ ≤ 1 := by
-  rw [baseChangeWeight, norm_mul]
+    (χ : DirichletCharacter ℂ q) (I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008) :
+    ‖baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 χ I‖ ≤ 1 := by
+  rw [baseChangeWeight_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003, norm_mul]
   have hμ := idealMoebius_norm_le_one I
   have hχ := χ.norm_le_one (Ideal.absNorm I)
   exact (mul_le_mul hμ hχ (norm_nonneg _) (by positivity)).trans (by norm_num)
@@ -610,14 +612,14 @@ theorem baseChangeWeight_norm_le_one {q : ℕ}
 open ActualEisensteinCubic ShortDraftHeckeBridge
 open scoped Classical
 
-noncomputable def rowNormDisk (H : ℕ) : Finset O := by
+noncomputable def rowNormDisk_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 (H : ℕ) : Finset O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := by
   classical
-  exact (ShortDraftLatticeCount.rowNormBall H).filter
+  exact (ShortDraftLatticeCount.rowNormBall_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 H).filter
     (fun u => 0 < Ideal.absNorm (Ideal.span {u}) ∧
       Ideal.absNorm (Ideal.span {u}) ≤ H)
 
-theorem mem_rowNormDisk {H : ℕ} {u : O} :
-    u ∈ rowNormDisk H ↔
+theorem mem_rowNormDisk_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 {H : ℕ} {u : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008} :
+    u ∈ rowNormDisk_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 H ↔
       0 < Ideal.absNorm (Ideal.span {u}) ∧
       Ideal.absNorm (Ideal.span {u}) ≤ H := by
   classical
@@ -626,7 +628,7 @@ theorem mem_rowNormDisk {H : ℕ} {u : O} :
     exact (Finset.mem_filter.mp h).2
   · intro h
     exact Finset.mem_filter.mpr
-      ⟨ShortDraftLatticeCount.mem_rowNormBall_of_absNorm_le H u h.2, h⟩
+      ⟨ShortDraftLatticeCount.mem_rowNormBall_of_absNorm_le_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 H u h.2, h⟩
 
 
 end
@@ -717,13 +719,13 @@ open scoped BigOperators Classical SchwartzMap
 
 open scoped BigOperators Classical
 namespace PrimaryIdealUnitReindex
-abbrev O := ActualEisensteinCubic.O
+abbrev O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 := ActualEisensteinCubic.O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001
 open ActualEisensteinCubic CompletedGauss ConcretePrimeRowBridge
 
 
-theorem finite_units : Finite Oˣ := by
-  let f : Oˣ → {z : O // z ∈ rowNormDisk 1} := fun u => ⟨u.val, by
-    rw [mem_rowNormDisk]
+theorem finite_units_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 : Finite O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008ˣ := by
+  let f : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008ˣ → {z : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 // z ∈ rowNormDisk_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008 1} := fun u => ⟨u.val, by
+    rw [mem_rowNormDisk_vendored_Def_PNT_Kadiri_HeckeBridge_433_0008]
     rw [Ideal.span_singleton_eq_top.mpr u.isUnit]
     norm_num⟩
   exact Finite.of_injective f (fun u v h => Units.ext (congrArg Subtype.val h))

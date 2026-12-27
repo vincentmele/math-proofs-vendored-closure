@@ -6,6 +6,8 @@ By abcdefg, published 2026-10-12 12:39 UTC.
 Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
   (This bundle is dated 2026-10-12 12:39 UTC.)
 Mechanical edits: this comment only. Otherwise the bundle, byte for byte.
+Renamed on 2026-12-27 (duplicate names; the owner's decision of that day): 56 occurrences of 27 constants of the PNT_Kadiri_HeckeBridge bundles, 12 of them declared here, given the suffix `_vendored_<bundle>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Definitions.Def_HeckeSevenEighths
 import Definitions.Def_PNT_Kadiri_HeckeBridge_433_0006
@@ -97,19 +99,19 @@ open scoped BigOperators Classical ENNReal Matrix
 
 open ActualEisensteinCubic ConcreteTraceCRT
 
-instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0007_1 : DiscreteTopology periodLattice := by unfold periodLattice; infer_instance
-instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0007_2 : IsZLattice ℝ periodLattice := by unfold periodLattice; infer_instance
+instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0007_1 : DiscreteTopology periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := by unfold periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004; infer_instance
+instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0007_2 : IsZLattice ℝ periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := by unfold periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004; infer_instance
 
-lemma summable_embedding_rpow (k : ℝ) (hk : k < -2) :
-    Summable (fun n : O => ‖eisEmbedding n‖^k) := by
-  have hrank : Module.finrank ℤ periodLattice=2 := by
-    rw [ZLattice.rank ℝ periodLattice,Complex.finrank_real_complex]
-  have hs := ZLattice.summable_norm_rpow periodLattice k (by rw [hrank]; norm_num; exact hk)
-  have hcomp := periodEquiv.summable_iff.mpr hs
+lemma summable_embedding_rpow_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (k : ℝ) (hk : k < -2) :
+    Summable (fun n : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 => ‖eisEmbedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 n‖^k) := by
+  have hrank : Module.finrank ℤ periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004=2 := by
+    rw [ZLattice.rank ℝ periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004,Complex.finrank_real_complex]
+  have hs := ZLattice.summable_norm_rpow periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 k (by rw [hrank]; norm_num; exact hk)
+  have hcomp := periodEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.summable_iff.mpr hs
   have hscale := hcomp.mul_left (((3:ℝ)^k)⁻¹)
   apply hscale.congr
   intro n
-  change ((3:ℝ)^k)⁻¹*‖(3:ℂ)*eisEmbedding n‖^k=‖eisEmbedding n‖^k
+  change ((3:ℝ)^k)⁻¹*‖(3:ℂ)*eisEmbedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 n‖^k=‖eisEmbedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 n‖^k
   rw [norm_mul,show ‖(3:ℂ)‖=(3:ℝ) by norm_num,
     Real.mul_rpow (by norm_num) (norm_nonneg _)]
   rw [← mul_assoc,inv_mul_cancel₀ (Real.rpow_pos_of_pos (by norm_num) k).ne',one_mul]
@@ -188,16 +190,16 @@ namespace ActualEisensteinCubic
 open ConcreteTraceCRT EisensteinSchwartzPoisson
 
 
-theorem eisEmbedding_norm_sq_eq_absNorm_span (a : O) :
-    ‖eisEmbedding a‖ ^ 2 = (Ideal.absNorm (Ideal.span {a}) : ℝ) := by
+theorem eisEmbedding_norm_sq_eq_absNorm_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (a : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001) :
+    ‖eisEmbedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a‖ ^ 2 = (Ideal.absNorm (Ideal.span {a}) : ℝ) := by
   open ActualEisensteinCoordinates ShortDraftLatticeCount in
-    have hnorm : ‖eisEmbedding a‖ ^ 2 = (q (coords a) : ℝ) := by
-      simpa only [eval_coords, q, pow_two] using
-        eisEmbedding_eval_norm_sq (coords a).1 (coords a).2
-    have hNat : (qNat a : ℤ) = q (coords a) := Int.toNat_of_nonneg (qO_nonneg a)
+    have hnorm : ‖eisEmbedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a‖ ^ 2 = (q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a) : ℝ) := by
+      simpa only [eval_coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001, q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002, pow_two] using
+        eisEmbedding_eval_norm_sq_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a).1 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a).2
+    have hNat : (qNat_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 a : ℤ) = q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a) := Int.toNat_of_nonneg (qO_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 a)
     have hNatR := congrArg (fun n : ℤ => (n : ℝ)) hNat
     simp only [Int.cast_natCast] at hNatR
-    rw [← qNat_eq_absNorm_span, hNatR]
+    rw [← qNat_eq_absNorm_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004, hNatR]
     exact hnorm
 
 
@@ -227,7 +229,7 @@ private theorem pb_dim : pb.dim = 2 := by
 
 private theorem pb_gen : pb.gen = HeckeFamily.omega := hζ.integralPowerBasis_gen
 
-theorem coordinateElement_surjective :
+theorem coordinateElement_surjective_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 :
     Function.Surjective (fun n : ℤ × ℤ => coordinateElement n.1 n.2) := by
   intro x
   let i0 : Fin pb.dim := ⟨0, by rw [pb_dim]; decide⟩
@@ -252,47 +254,47 @@ theorem coordinateElement_surjective :
   simp only [pb.basis_eq_pow] at hsum
   simpa [a, b, i0, i1, pb_gen, coordinateElement, smul_eq_mul, mul_comm] using hsum
 
-def intQuotientHom (χ : Character) : ℤ →+ (O ⧸ χ.modulus) :=
+def intQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (χ : Character) : ℤ →+ (O ⧸ χ.modulus) :=
   (Ideal.Quotient.mk χ.modulus).toAddMonoidHom.comp (Int.castAddHom O)
 
-def zmodQuotientHom (χ : Character) : ZMod χ.period →+ (O ⧸ χ.modulus) :=
-  ZMod.lift χ.period ⟨intQuotientHom χ, by
+def zmodQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (χ : Character) : ZMod χ.period →+ (O ⧸ χ.modulus) :=
+  ZMod.lift χ.period ⟨intQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ, by
     change Ideal.Quotient.mk χ.modulus ((χ.period : ℤ) : O) = 0
     simpa only [Int.cast_natCast] using quotient_period χ⟩
 
-@[simp] theorem zmodQuotientHom_intCast (χ : Character) (a : ℤ) :
-    zmodQuotientHom χ (a : ZMod χ.period) = Ideal.Quotient.mk χ.modulus (a : O) :=
+@[simp] theorem zmodQuotientHom_intCast_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (χ : Character) (a : ℤ) :
+    zmodQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ (a : ZMod χ.period) = Ideal.Quotient.mk χ.modulus (a : O) :=
   ZMod.lift_coe _ _ _
 
-@[simp] theorem zmodQuotientHom_natCast (χ : Character) (a : ℕ) :
-    zmodQuotientHom χ (a : ZMod χ.period) = Ideal.Quotient.mk χ.modulus (a : O) := by
-  simpa only [Int.cast_natCast] using zmodQuotientHom_intCast χ (a : ℤ)
+@[simp] theorem zmodQuotientHom_natCast_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (χ : Character) (a : ℕ) :
+    zmodQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ (a : ZMod χ.period) = Ideal.Quotient.mk χ.modulus (a : O) := by
+  simpa only [Int.cast_natCast] using zmodQuotientHom_intCast_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ (a : ℤ)
 
-def coordinateQuotientHom (χ : Character) :
+def coordinateQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (χ : Character) :
     (ZMod χ.period × ZMod χ.period) →+ (O ⧸ χ.modulus) where
-  toFun p := zmodQuotientHom χ p.1 +
-    zmodQuotientHom χ p.2 * Ideal.Quotient.mk χ.modulus HeckeFamily.omega
+  toFun p := zmodQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ p.1 +
+    zmodQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ p.2 * Ideal.Quotient.mk χ.modulus HeckeFamily.omega
   map_zero' := by simp
   map_add' x y := by simp only [Prod.fst_add, Prod.snd_add, map_add]; ring
 
-@[simp] theorem coordinateQuotientHom_intCast (χ : Character) (a b : ℤ) :
-    coordinateQuotientHom χ (a, b) =
+@[simp] theorem coordinateQuotientHom_intCast_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (χ : Character) (a b : ℤ) :
+    coordinateQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ (a, b) =
       Ideal.Quotient.mk χ.modulus (coordinateElement a b) := by
-  simp only [coordinateQuotientHom, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
-    zmodQuotientHom_intCast, coordinateElement, map_add, map_mul]
+  simp only [coordinateQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
+    zmodQuotientHom_intCast_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007, coordinateElement, map_add, map_mul]
 
-theorem coordinateQuotientHom_surjective (χ : Character) :
-    Function.Surjective (coordinateQuotientHom χ) := by
+theorem coordinateQuotientHom_surjective_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (χ : Character) :
+    Function.Surjective (coordinateQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ) := by
   intro x
   obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective x
-  obtain ⟨⟨a,b⟩, hab⟩ := coordinateElement_surjective z
+  obtain ⟨⟨a,b⟩, hab⟩ := coordinateElement_surjective_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 z
   change coordinateElement a b = z at hab
-  exact ⟨(a,b), by rw [coordinateQuotientHom_intCast, hab]⟩
+  exact ⟨(a,b), by rw [coordinateQuotientHom_intCast_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007, hab]⟩
 
-theorem coefficients_eq_quotient_character (χ : Character)
+theorem coefficients_eq_quotient_character_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (χ : Character)
     (a : Fin χ.period × Fin χ.period) :
-    coefficients χ a = χ.residue (coordinateQuotientHom χ (a.1, a.2)) := by
-  simp [HeckeFamily.coefficients, HeckeFamily.elementCoeff, coordinateQuotientHom,
+    coefficients χ a = χ.residue (coordinateQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 χ (a.1, a.2)) := by
+  simp [HeckeFamily.coefficients, HeckeFamily.elementCoeff, coordinateQuotientHom_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007,
     coordinateElement]
 
 end SevenEighths.HeckeCoordinates
@@ -313,10 +315,10 @@ noncomputable section
 namespace SevenEighths.HeckeFamily
 open EisensteinTheta
 
-theorem continuedLattice_hasSum (χ : Character) {s : ℂ} (hs : 1 < s.re) :
+theorem continuedLattice_hasSum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0007 (χ : Character) {s : ℂ} (hs : 1 < s.re) :
     HasSum (fun n : ℤ × ℤ => elementCoeff χ (coordinateElement n.1 n.2) /
-      (normForm n.1 n.2 : ℂ) ^ s) (continuedLattice χ s) := by
-  simpa only [periodicCoeff_eq_elementCoeff, continuedLattice] using HeckeTheta.latticeL_hasSum (coefficients χ) hs
+      (normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n.1 n.2 : ℂ) ^ s) (continuedLattice χ s) := by
+  simpa only [periodicCoeff_eq_elementCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005, continuedLattice] using HeckeTheta.latticeL_hasSum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0006 (coefficients χ) hs
 
 
 end SevenEighths.HeckeFamily

@@ -6,6 +6,8 @@ By abcdefg, published 2026-10-12 12:30 UTC.
 Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
   (This bundle is dated 2026-10-12 12:30 UTC.)
 Mechanical edits: this comment only. Otherwise the bundle, byte for byte.
+Renamed on 2026-12-27 (duplicate names; the owner's decision of that day): 229 occurrences of 72 constants of the PNT_Kadiri_HeckeBridge bundles, 41 of them declared here, given the suffix `_vendored_<bundle>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Definitions.Def_HeckeSevenEighths
 import Definitions.Def_PNT_Kadiri_HeckeBridge_433_0003
@@ -17,9 +19,9 @@ set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 
 namespace OAI.EisensteinSchwartzPoisson
-@[simp] theorem scaledBasisEquiv_apply (w : ℂ) (hw : w.im ≠ 0)
+@[simp] theorem scaledBasisEquiv_apply_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (w : ℂ) (hw : w.im ≠ 0)
     (c : ℂ) (hc : c ≠ 0) (z : ℂ) :
-    scaledBasisEquiv w hw c hc z = c * ((z.re : ℂ) + w * (z.im : ℂ)) := rfl
+    scaledBasisEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 w hw c hc z = c * ((z.re : ℂ) + w * (z.im : ℂ)) := rfl
 end OAI.EisensteinSchwartzPoisson
 
 -- Source module: OAI.NumberTheory.DirichletL.Eisenstein.RamifiedNormWeights
@@ -105,7 +107,7 @@ section
 open ActualEisensteinCubic ConcreteTraceCRT UniqueFactorizationMonoid CompletedGauss
 
 
-lemma norm_ideal_moebius_le_one (I : Ideal O) : ‖(moebius I:ℂ)‖≤1 := by
+lemma norm_ideal_moebius_le_one_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (I : Ideal O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003) : ‖(moebius I:ℂ)‖≤1 := by
   by_cases hI : Squarefree I
   · simp [hI.moebius_eq]
   · simp [moebius_of_not_squarefree hI]
@@ -146,48 +148,48 @@ section
 
 open ActualEisensteinCoordinates ShortDraftLatticeCount
 
-theorem omega_sq_for_norm : omega ^ 2 = -omega - 1 := by
-  simpa [omega] using
+theorem omega_sq_for_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : omega_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 ^ 2 = -omega_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 - 1 := by
+  simpa [omega_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001] using
     IsCyclotomicExtension.Rat.Three.eta_sq
-      (IsCyclotomicExtension.zeta_spec 3 ℚ K)
+      (IsCyclotomicExtension.zeta_spec 3 ℚ K_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001)
 
-theorem conjO_eval_coordinates (a b : ℤ) :
-    conjO (eval a b) = eval (a - b) (-b) := by
-  have hω : ActualEisensteinCoordinates.omega = omega := rfl
-  simp only [eval, map_add, map_mul, map_intCast, hω, conjO_omega]
-  rw [omega_sq_for_norm]
+theorem conjO_eval_coordinates_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (a b : ℤ) :
+    conjO_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 (eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b) = eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 (a - b) (-b) := by
+  have hω : ActualEisensteinCoordinates.omega_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 = omega_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 := rfl
+  simp only [eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001, map_add, map_mul, map_intCast, hω, conjO_omega_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001]
+  rw [omega_sq_for_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
   push_cast
   ring
 
-theorem coordinate_norm_eq_mul_conjO (p : O) :
-    ((q (coords p) : ℤ) : O) = p * conjO p := by
-  let a := (coords p).1
-  let b := (coords p).2
-  have hp : p = eval a b := (eval_coords p).symm
+theorem coordinate_norm_eq_mul_conjO_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (p : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001) :
+    ((q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 p) : ℤ) : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001) = p * conjO_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 p := by
+  let a := (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 p).1
+  let b := (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 p).2
+  have hp : p = eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b := (eval_coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 p).symm
   symm
   calc
-    p * conjO p = eval a b * eval (a - b) (-b) := by
-      rw [hp, conjO_eval_coordinates]
-    _ = ((q (coords p) : ℤ) : O) := by
-      rw [eval_mul]
-      simp only [eval, q]
+    p * conjO_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 p = eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b * eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 (a - b) (-b) := by
+      rw [hp, conjO_eval_coordinates_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
+    _ = ((q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 p) : ℤ) : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001) := by
+      rw [eval_mul_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001]
+      simp only [eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001, q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002]
       dsimp [a, b]
       push_cast
       ring
 
-theorem algebraNorm_eq_coordinate_norm (p : O) :
-    Algebra.norm ℤ p = q (coords p) := by
-  have h := (norm_int_eq_mul_conjO p).trans
-    (coordinate_norm_eq_mul_conjO p).symm
+theorem algebraNorm_eq_coordinate_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (p : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001) :
+    Algebra.norm ℤ p = q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 p) := by
+  have h := (norm_int_eq_mul_conjO_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 p).trans
+    (coordinate_norm_eq_mul_conjO_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 p).symm
   exact_mod_cast h
 
-theorem qNat_eq_absNorm_span (p : O) :
-    qNat p = Ideal.absNorm (Ideal.span {p}) := by
-  rw [Ideal.absNorm_span_singleton, algebraNorm_eq_coordinate_norm]
-  unfold qNat
+theorem qNat_eq_absNorm_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (p : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001) :
+    qNat_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 p = Ideal.absNorm (Ideal.span {p}) := by
+  rw [Ideal.absNorm_span_singleton, algebraNorm_eq_coordinate_norm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
+  unfold qNat_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002
   apply Nat.cast_injective (R := ℤ)
-  rw [Int.toNat_of_nonneg (qO_nonneg p),
-    Int.natAbs_of_nonneg (qO_nonneg p)]
+  rw [Int.toNat_of_nonneg (qO_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 p),
+    Int.natAbs_of_nonneg (qO_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 p)]
 
 end
 
@@ -197,17 +199,17 @@ section
 open EisensteinEmbedding ConcreteTraceCRT
 
 
-theorem eisEmbedding_eval (a b : ℤ) :
-    eisEmbedding (ActualEisensteinCoordinates.eval a b) =
-      (a : ℂ) + (b : ℂ) * omega3 := by
-  have hgen : ActualEisensteinCoordinates.omega =
-      EisensteinEmbedding.pb.gen := by
-    rw [← ActualEisensteinCoordinates.pb_gen]
+theorem eisEmbedding_eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (a b : ℤ) :
+    eisEmbedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 (ActualEisensteinCoordinates.eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b) =
+      (a : ℂ) + (b : ℂ) * omega3_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 := by
+  have hgen : ActualEisensteinCoordinates.omega_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 =
+      EisensteinEmbedding.pb_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001.gen := by
+    rw [← ActualEisensteinCoordinates.pb_gen_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001]
     rfl
-  rw [ActualEisensteinCoordinates.eval, hgen]
-  change EisensteinEmbedding.embedding omega3 omega3_sq
-    (a + b * EisensteinEmbedding.pb.gen : O) = _
-  exact EisensteinEmbedding.embedding_apply_ab omega3 omega3_sq a b
+  rw [ActualEisensteinCoordinates.eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001, hgen]
+  change EisensteinEmbedding.embedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 omega3_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 omega3_sq_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001
+    (a + b * EisensteinEmbedding.pb_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001.gen : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001) = _
+  exact EisensteinEmbedding.embedding_apply_ab_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 omega3_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 omega3_sq_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b
 
 
 end
@@ -232,48 +234,48 @@ namespace SevenEighths.HeckeTheta
 open EisensteinTheta
 
 
-def regroup (N : ℕ) : ((ℤ × Fin N) × (ℤ × Fin N)) ≃ ((Fin N × Fin N) × (ℤ × ℤ)) where
+def regroup_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (N : ℕ) : ((ℤ × Fin N) × (ℤ × Fin N)) ≃ ((Fin N × Fin N) × (ℤ × ℤ)) where
   toFun p := ((p.1.2, p.2.2), (p.1.1, p.2.1))
   invFun p := ((p.2.1, p.1.1), (p.2.2, p.1.2))
   left_inv _ := rfl
   right_inv _ := rfl
 
-def residueEquiv (N : ℕ) [NeZero N] : (ℤ × ℤ) ≃ ((Fin N × Fin N) × (ℤ × ℤ)) :=
-  (Equiv.prodCongr (Int.divModEquiv N) (Int.divModEquiv N)).trans (regroup N)
+def residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (N : ℕ) [NeZero N] : (ℤ × ℤ) ≃ ((Fin N × Fin N) × (ℤ × ℤ)) :=
+  (Equiv.prodCongr (Int.divModEquiv N) (Int.divModEquiv N)).trans (regroup_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N)
 
-def periodicCoeff {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ) (n : ℤ × ℤ) : ℂ :=
-  w (residueEquiv N n).1
+def periodicCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ) (n : ℤ × ℤ) : ℂ :=
+  w (residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N n).1
 
 
-theorem theta_hasSum {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ)
+theorem theta_hasSum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ)
     {t : ℝ} (ht : 0 < t) :
-    HasSum (fun n : ℤ × ℤ => periodicCoeff w n *
-      (Real.exp (-Real.pi * normForm n.1 n.2 * t) : ℂ)) ((pair w).f t) := by
+    HasSum (fun n : ℤ × ℤ => periodicCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 w n *
+      (Real.exp (-Real.pi * normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n.1 n.2 * t) : ℂ)) ((pair w).f t) := by
   let hN : 0 < (N : ℝ) := Nat.cast_pos.mpr (NeZero.pos N)
   let F : (Fin N × Fin N) × (ℤ × ℤ) → ℂ := fun p => w p.1 *
-    (Real.exp (-Real.pi * normForm (p.1.1 + (N : ℝ) * p.2.1)
+    (Real.exp (-Real.pi * normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (p.1.1 + (N : ℝ) * p.2.1)
       (p.1.2 + (N : ℝ) * p.2.2) * t) : ℂ)
   have hinner (a : Fin N × Fin N) : HasSum (fun n : ℤ × ℤ => F (a,n))
       (w a * ∑ e : Fin 2, (parityPair a.1 a.2 N hN e).f t) :=
-    (cosetTheta_hasSum a.1 a.2 N hN ht).mul_left (w a)
+    (cosetTheta_hasSum_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 a.1 a.2 N hN ht).mul_left (w a)
   have hFnorm : Summable (fun p => ‖F p‖) :=
     (summable_prod_of_nonneg (fun _ => norm_nonneg _)).2
       ⟨fun a => (hinner a).summable.norm, (hasSum_fintype _).summable⟩
   have hF : Summable F := hFnorm.of_norm
   have hid (p : (Fin N × Fin N) × (ℤ × ℤ)) :
-      periodicCoeff w ((residueEquiv N).symm p) *
-        (Real.exp (-Real.pi * normForm (((residueEquiv N).symm p).1)
-          (((residueEquiv N).symm p).2) * t) : ℂ) = F p := by
-    simp only [periodicCoeff, Equiv.apply_symm_apply]
-    change w p.1 * (Real.exp (-Real.pi * normForm
+      periodicCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 w ((residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N).symm p) *
+        (Real.exp (-Real.pi * normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (((residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N).symm p).1)
+          (((residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N).symm p).2) * t) : ℂ) = F p := by
+    simp only [periodicCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004, Equiv.apply_symm_apply]
+    change w p.1 * (Real.exp (-Real.pi * normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003
       ((p.2.1 * (N : ℤ) + p.1.1 : ℤ) : ℝ)
       ((p.2.2 * (N : ℤ) + p.1.2 : ℤ) : ℝ) * t) : ℂ) = F p
     simp only [F, Int.cast_add, Int.cast_mul, Int.cast_natCast]
     congr 4 ; ring_nf
-  apply (residueEquiv N).symm.hasSum_iff.mp
-  change HasSum (fun p => periodicCoeff w ((residueEquiv N).symm p) *
-    (Real.exp (-Real.pi * normForm (((residueEquiv N).symm p).1)
-      (((residueEquiv N).symm p).2) * t) : ℂ)) _
+  apply (residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N).symm.hasSum_iff.mp
+  change HasSum (fun p => periodicCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 w ((residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N).symm p) *
+    (Real.exp (-Real.pi * normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 (((residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N).symm p).1)
+      (((residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N).symm p).2) * t) : ℂ)) _
   simp_rw [hid]
   convert! hF.hasSum using 1
   rw [hF.tsum_prod, tsum_fintype]
@@ -285,9 +287,9 @@ theorem theta_hasSum {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ)
 theorem pair_f₀ {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ) :
     (pair w).f₀ = w (0, 0) := by
   have hconst (a : Fin N × Fin N) :
-      cosetConstant a.1 a.2 N (Nat.cast_pos.mpr (NeZero.pos N)) =
+      cosetConstant_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 a.1 a.2 N (Nat.cast_pos.mpr (NeZero.pos N)) =
         if a = (0, 0) then 1 else 0 := by
-    rw [cosetConstant_eq _ _ _ _ (by positivity) (by exact_mod_cast a.1.isLt)
+    rw [cosetConstant_eq_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 _ _ _ _ (by positivity) (by exact_mod_cast a.1.isLt)
       (by positivity) (by exact_mod_cast a.2.isLt)]
     have hz : (a.1 : ℝ) = 0 ∧ (a.2 : ℝ) = 0 ↔ a = (0, 0) := by
       simp only [Prod.ext_iff, Fin.ext_iff, Fin.val_zero, Nat.cast_eq_zero]
@@ -296,16 +298,16 @@ theorem pair_f₀ {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ) :
     w p.1 * (parityPair p.1.1 p.1.2 N _ p.2).f₀) = _
   rw [Fintype.sum_prod_type]
   simp_rw [← Finset.mul_sum]
-  change (∑ a : Fin N × Fin N, w a * cosetConstant a.1 a.2 N _) = _
+  change (∑ a : Fin N × Fin N, w a * cosetConstant_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 a.1 a.2 N _) = _
   simp_rw [hconst]
   simp
 
-def dualScalar (N : ℕ) : ℂ :=
+def dualScalar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (N : ℕ) : ℂ :=
   ((((N : ℝ) ^ 2) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
     (((3 * (N : ℝ) ^ 2) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ)
 
-theorem pair_g₀ {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ) :
-    (pair w).g₀ = 2 * dualScalar N * ∑ a, w a := by
+theorem pair_g₀_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ) :
+    (pair w).g₀ = 2 * dualScalar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 N * ∑ a, w a := by
   simp only [pair, finitePair, parityPair, ThetaProduct.rectangularPair,
     ThetaProduct.product, ThetaProduct.scaledEvenPair, ThetaProduct.rescale,
     HurwitzZeta.hurwitzEvenFEPair, one_mul, mul_one]
@@ -313,11 +315,11 @@ theorem pair_g₀ {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ) :
   simp only [Fin.sum_univ_two]
   simp_rw [← two_mul]
   rw [← Finset.mul_sum]
-  simp only [← Finset.sum_mul, dualScalar]
+  simp only [← Finset.sum_mul, dualScalar_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
   ring
 
 theorem pair_g₀_eq_zero {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ)
-    (hw : ∑ a, w a = 0) : (pair w).g₀ = 0 := by rw [pair_g₀, hw, mul_zero]
+    (hw : ∑ a, w a = 0) : (pair w).g₀ = 0 := by rw [pair_g₀_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004, hw, mul_zero]
 
 
 @[simp] theorem pair_k {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ) :
@@ -366,26 +368,26 @@ noncomputable section
 namespace SevenEighths.LatticeSummability
 open EisensteinTheta
 
-theorem normForm_nonneg (x y : ℝ) : 0 ≤ normForm x y := by
-  unfold normForm
+theorem normForm_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (x y : ℝ) : 0 ≤ normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 x y := by
+  unfold normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003
   nlinarith [sq_nonneg (x - y), sq_nonneg x, sq_nonneg y]
 
-theorem normForm_eq_zero_iff (x y : ℝ) : normForm x y = 0 ↔ x = 0 ∧ y = 0 := by
+theorem normForm_eq_zero_iff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (x y : ℝ) : normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 x y = 0 ↔ x = 0 ∧ y = 0 := by
   constructor
   · intro h
-    unfold normForm at h
+    unfold normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 at h
     have hx : x ^ 2 = 0 := by
       nlinarith [sq_nonneg (x - y), sq_nonneg x, sq_nonneg y]
     have hy : y ^ 2 = 0 := by nlinarith [sq_nonneg (x - y), sq_nonneg x, sq_nonneg y]
     exact ⟨sq_eq_zero_iff.mp hx, sq_eq_zero_iff.mp hy⟩
   · rintro ⟨rfl, rfl⟩
-    simp [normForm]
+    simp [normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003]
 
-theorem normForm_ge_half_norm_sq (n : ℤ × ℤ) :
-    (1 / 2 : ℝ) * ‖n‖ ^ 2 ≤ normForm n.1 n.2 := by
+theorem normForm_ge_half_norm_sq_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (n : ℤ × ℤ) :
+    (1 / 2 : ℝ) * ‖n‖ ^ 2 ≤ normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n.1 n.2 := by
   rw [Prod.norm_def, ← Int.norm_cast_real, ← Int.norm_cast_real, Real.norm_eq_abs,
     Real.norm_eq_abs]
-  unfold normForm
+  unfold normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003
   rcases le_total |(n.1 : ℝ)| |(n.2 : ℝ)| with h | h
   · rw [max_eq_right h, sq_abs]
     nlinarith [sq_nonneg ((n.1 : ℝ) - n.2), sq_nonneg (n.1 : ℝ)]
@@ -402,21 +404,21 @@ theorem summable_pair_norm_rpow {k : ℝ} (hk : 2 < k) :
     EisensteinSeries.norm_eq_max_natAbs, Matrix.cons_val_zero,
     Matrix.cons_val_one, Prod.norm_def, Nat.cast_max, hn] using h
 
-theorem summable_normForm_neg_rpow {σ : ℝ} (hσ : 1 < σ) :
-    Summable (fun n : ℤ × ℤ => normForm n.1 n.2 ^ (-σ)) := by
+theorem summable_normForm_neg_rpow_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 {σ : ℝ} (hσ : 1 < σ) :
+    Summable (fun n : ℤ × ℤ => normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n.1 n.2 ^ (-σ)) := by
   have hmajor := (summable_pair_norm_rpow (k := 2 * σ) (by linarith)).mul_left
     ((1 / 2 : ℝ) ^ (-σ))
   apply Summable.of_nonneg_of_le
-    (fun n => Real.rpow_nonneg (normForm_nonneg _ _) _) _ hmajor
+    (fun n => Real.rpow_nonneg (normForm_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 _ _) _) _ hmajor
   intro n
   by_cases hn : n = 0
   · subst n
-    simp [normForm, Real.zero_rpow (by linarith : -σ ≠ 0),
+    simp [normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003, Real.zero_rpow (by linarith : -σ ≠ 0),
       Real.zero_rpow (by linarith : -(2 * σ) ≠ 0)]
   · have hnpos : 0 < ‖n‖ := norm_pos_iff.mpr hn
     calc
-      normForm n.1 n.2 ^ (-σ) ≤ ((1 / 2 : ℝ) * ‖n‖ ^ 2) ^ (-σ) :=
-        Real.rpow_le_rpow_of_nonpos (by positivity) (normForm_ge_half_norm_sq n)
+      normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n.1 n.2 ^ (-σ) ≤ ((1 / 2 : ℝ) * ‖n‖ ^ 2) ^ (-σ) :=
+        Real.rpow_le_rpow_of_nonpos (by positivity) (normForm_ge_half_norm_sq_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 n)
           (by linarith)
       _ = (1 / 2 : ℝ) ^ (-σ) * ‖n‖ ^ (-(2 * σ)) := by
         rw [Real.mul_rpow (by norm_num) (sq_nonneg _)]
@@ -425,20 +427,20 @@ theorem summable_normForm_neg_rpow {σ : ℝ} (hσ : 1 < σ) :
         congr 1
         ring
 
-theorem summable_one_div_normForm_rpow {σ : ℝ} (hσ : 1 < σ) :
-    Summable (fun n : ℤ × ℤ => 1 / normForm n.1 n.2 ^ σ) := by
-  simpa only [Real.rpow_neg (normForm_nonneg _ _), one_div] using
-    summable_normForm_neg_rpow hσ
+theorem summable_one_div_normForm_rpow_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 {σ : ℝ} (hσ : 1 < σ) :
+    Summable (fun n : ℤ × ℤ => 1 / normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n.1 n.2 ^ σ) := by
+  simpa only [Real.rpow_neg (normForm_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 _ _), one_div] using
+    summable_normForm_neg_rpow_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 hσ
 
-theorem summable_weighted_normForm {w : ℤ × ℤ → ℂ} {C σ : ℝ}
+theorem summable_weighted_normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 {w : ℤ × ℤ → ℂ} {C σ : ℝ}
     (hw : ∀ n, ‖w n‖ ≤ C) (hσ : 1 < σ) :
-    Summable (fun n : ℤ × ℤ => ‖w n‖ / normForm n.1 n.2 ^ σ) := by
+    Summable (fun n : ℤ × ℤ => ‖w n‖ / normForm_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 n.1 n.2 ^ σ) := by
   apply Summable.of_nonneg_of_le (fun n => div_nonneg (norm_nonneg _)
-    (Real.rpow_nonneg (normForm_nonneg _ _) _)) _
-    ((summable_one_div_normForm_rpow hσ).mul_left C)
+    (Real.rpow_nonneg (normForm_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 _ _) _)) _
+    ((summable_one_div_normForm_rpow_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 hσ).mul_left C)
   intro n
   simpa only [mul_one_div] using
-    div_le_div_of_nonneg_right (hw n) (Real.rpow_nonneg (normForm_nonneg _ _) _)
+    div_le_div_of_nonneg_right (hw n) (Real.rpow_nonneg (normForm_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 _ _) _)
 
 end SevenEighths.LatticeSummability
 
@@ -529,27 +531,27 @@ section
 open Filter MeasureTheory LineDeriv
 open scoped BigOperators Classical Topology SchwartzMap LineDeriv
 
-abbrev EuclideanL2 := Lp ℂ 2 (volume : Measure EuclideanSpatial)
-abbrev EuclideanGradientL2 := PiLp 2 (fun _ : Fin 3 => EuclideanL2)
+abbrev EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := Lp ℂ 2 (volume : Measure EuclideanSpatial_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001)
+abbrev EuclideanGradientL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := PiLp 2 (fun _ : Fin 3 => EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004)
 
 
-abbrev EuclideanDistributions := TemperedDistribution EuclideanSpatial ℂ
+abbrev EuclideanDistributions_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := TemperedDistribution EuclideanSpatial_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 ℂ
 
-def euclideanCoordinateVector (j : Fin 3) : EuclideanSpatial := WithLp.toLp 2 (Pi.single j 1)
-def euclideanL2Distribution : EuclideanL2 →L[ℂ] EuclideanDistributions :=
+def euclideanCoordinateVector_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (j : Fin 3) : EuclideanSpatial_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 := WithLp.toLp 2 (Pi.single j 1)
+def euclideanL2Distribution_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 →L[ℂ] EuclideanDistributions_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 :=
   Lp.toTemperedDistributionCLM ℂ volume 2
 
 
-def euclideanGradientEquations : EuclideanL2 × EuclideanGradientL2 →L[ℂ]
-    (Fin 3 → EuclideanDistributions) :=
+def euclideanGradientEquations_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 × EuclideanGradientL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 →L[ℂ]
+    (Fin 3 → EuclideanDistributions_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004) :=
   ContinuousLinearMap.pi (fun j =>
-    (lineDerivOpCLM ℂ EuclideanDistributions (euclideanCoordinateVector j)).comp
-      (euclideanL2Distribution.comp (ContinuousLinearMap.fst ℂ EuclideanL2 EuclideanGradientL2))-
-    euclideanL2Distribution.comp ((PiLp.proj 2 (fun _ : Fin 3 => EuclideanL2) j).comp
-      (ContinuousLinearMap.snd ℂ EuclideanL2 EuclideanGradientL2)))
+    (lineDerivOpCLM ℂ EuclideanDistributions_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (euclideanCoordinateVector_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 j)).comp
+      (euclideanL2Distribution_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.comp (ContinuousLinearMap.fst ℂ EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 EuclideanGradientL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004))-
+    euclideanL2Distribution_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.comp ((PiLp.proj 2 (fun _ : Fin 3 => EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004) j).comp
+      (ContinuousLinearMap.snd ℂ EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 EuclideanGradientL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004)))
 
-def euclideanWeakGradientGraph : Submodule ℂ (EuclideanL2 × EuclideanGradientL2) :=
-  euclideanGradientEquations.ker
+def euclideanWeakGradientGraph_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : Submodule ℂ (EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 × EuclideanGradientL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004) :=
+  euclideanGradientEquations_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.ker
 
 
 end
@@ -557,20 +559,20 @@ end
 open Filter MeasureTheory
 open scoped BigOperators Classical Topology SchwartzMap LineDeriv
 
-abbrev EuclideanH1Ambient := WithLp 2 (EuclideanL2 × EuclideanGradientL2)
+abbrev EuclideanH1Ambient_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := WithLp 2 (EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 × EuclideanGradientL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004)
 
-def euclideanH1Submodule : Submodule ℂ EuclideanH1Ambient :=
-  euclideanWeakGradientGraph.comap (WithLp.linearEquiv 2 ℂ (EuclideanL2 × EuclideanGradientL2)).toLinearMap
+def euclideanH1Submodule_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : Submodule ℂ EuclideanH1Ambient_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 :=
+  euclideanWeakGradientGraph_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.comap (WithLp.linearEquiv 2 ℂ (EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 × EuclideanGradientL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004)).toLinearMap
 
-lemma euclideanH1Submodule_isClosed : IsClosed (euclideanH1Submodule : Set EuclideanH1Ambient) := by
-  have hg : IsClosed (euclideanWeakGradientGraph : Set (EuclideanL2 × EuclideanGradientL2)) :=
-    euclideanGradientEquations.isClosed_ker
-  exact hg.preimage (WithLp.prodContinuousLinearEquiv 2 ℂ EuclideanL2 EuclideanGradientL2).continuous
+lemma euclideanH1Submodule_isClosed_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : IsClosed (euclideanH1Submodule_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : Set EuclideanH1Ambient_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004) := by
+  have hg : IsClosed (euclideanWeakGradientGraph_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : Set (EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 × EuclideanGradientL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004)) :=
+    euclideanGradientEquations_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.isClosed_ker
+  exact hg.preimage (WithLp.prodContinuousLinearEquiv 2 ℂ EuclideanL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 EuclideanGradientL2_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004).continuous
 
-abbrev EuclideanH1 := euclideanH1Submodule
+abbrev EuclideanH1_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := euclideanH1Submodule_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004
 
-instance euclideanH1Complete : CompleteSpace EuclideanH1 :=
-  euclideanH1Submodule_isClosed.completeSpace_coe
+instance euclideanH1Complete_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : CompleteSpace EuclideanH1_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 :=
+  euclideanH1Submodule_isClosed_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.completeSpace_coe
 
 
 end CubicEisenstein
@@ -580,7 +582,7 @@ namespace InitialMeanSquare
 open ActualEisensteinCubic
 open CompletedGauss ShortDraftHeckeBridge
 
-def normCharacter {q : ℕ} (χ : DirichletCharacter ℂ q) : O→*ℂ where
+def normCharacter_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 {q : ℕ} (χ : DirichletCharacter ℂ q) : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002→*ℂ where
   toFun a := χ (Ideal.absNorm (Ideal.span {a}))
   map_one' := by simp
   map_mul' a b := by
@@ -677,57 +679,57 @@ open scoped BigOperators Classical ENNReal
 
 namespace CubicEisenstein
 open ActualEisensteinCubic ConcreteTraceCRT EisensteinEmbedding EisensteinSchwartzPoisson
-local notation "O" => ActualEisensteinCubic.O
+local notation "O" => ActualEisensteinCubic.O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001
 
-def periodBasis : Basis (Fin 2) ℝ ℂ :=
-  Complex.basisOneI.map (eisensteinLatticeMap 3 (by norm_num)).toLinearEquiv
-lemma periodBasis_zero : periodBasis 0=3 := by
-  simp [periodBasis,eisensteinLatticeMap,scaledBasisEquiv_apply]
-lemma periodBasis_one : periodBasis 1=3*omega3 := by
-  simp [periodBasis,eisensteinLatticeMap,scaledBasisEquiv_apply]
+def periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : Basis (Fin 2) ℝ ℂ :=
+  Complex.basisOneI.map (eisensteinLatticeMap_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003 3 (by norm_num)).toLinearEquiv
+lemma periodBasis_zero_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 0=3 := by
+  simp [periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004,eisensteinLatticeMap_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003,scaledBasisEquiv_apply_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
+lemma periodBasis_one_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 1=3*omega3_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 := by
+  simp [periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004,eisensteinLatticeMap_vendored_Def_PNT_Kadiri_HeckeBridge_433_0003,scaledBasisEquiv_apply_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
 
-def periodLattice : Submodule ℤ ℂ := Submodule.span ℤ (Set.range periodBasis)
-
-
-instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0004_1 : Countable periodLattice := by unfold periodLattice; infer_instance
-instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0004_2 : VAddInvariantMeasure periodLattice ℂ volume :=
-  inferInstanceAs (VAddInvariantMeasure periodLattice.toAddSubgroup ℂ volume)
+def periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : Submodule ℤ ℂ := Submodule.span ℤ (Set.range periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004)
 
 
-lemma three_embedding_mem (n : O) : 3*eisEmbedding n ∈ periodLattice := by
-  have hzero : periodBasis 0 ∈ periodLattice := Submodule.subset_span ⟨0,rfl⟩
-  have hone : periodBasis 1 ∈ periodLattice := Submodule.subset_span ⟨1,rfl⟩
-  have h := periodLattice.add_mem
-    (periodLattice.smul_mem (ActualEisensteinCoordinates.coords n).1 hzero)
-    (periodLattice.smul_mem (ActualEisensteinCoordinates.coords n).2 hone)
-  rw [periodBasis_zero,periodBasis_one] at h
+instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0004_1 : Countable periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := by unfold periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004; infer_instance
+instance p2mAnonymous_PNT_Kadiri_HeckeBridge_433_0004_2 : VAddInvariantMeasure periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 ℂ volume :=
+  inferInstanceAs (VAddInvariantMeasure periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.toAddSubgroup ℂ volume)
+
+
+lemma three_embedding_mem_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (n : O) : 3*eisEmbedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 n ∈ periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := by
+  have hzero : periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 0 ∈ periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := Submodule.subset_span ⟨0,rfl⟩
+  have hone : periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 1 ∈ periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := Submodule.subset_span ⟨1,rfl⟩
+  have h := periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.add_mem
+    (periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.smul_mem (ActualEisensteinCoordinates.coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 n).1 hzero)
+    (periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.smul_mem (ActualEisensteinCoordinates.coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 n).2 hone)
+  rw [periodBasis_zero_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004,periodBasis_one_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004] at h
   convert! h using 1
-  conv_lhs => rw [← ActualEisensteinCoordinates.eval_coords n,eisEmbedding_eval]
+  conv_lhs => rw [← ActualEisensteinCoordinates.eval_coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 n,eisEmbedding_eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
   simp only [zsmul_eq_mul,]
   ring
 
-def periodPoint (n : O) : periodLattice := ⟨3*eisEmbedding n,three_embedding_mem n⟩
+def periodPoint_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (n : O) : periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := ⟨3*eisEmbedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 n,three_embedding_mem_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 n⟩
 
-lemma periodPoint_bijective : Function.Bijective periodPoint := by
+lemma periodPoint_bijective_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : Function.Bijective periodPoint_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := by
   constructor
   · intro n m h
-    apply eisEmbedding_injective
+    apply eisEmbedding_injective_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001
     exact mul_left_cancel₀ (by norm_num : (3:ℂ)≠0) (congrArg Subtype.val h)
   · intro p
-    have h := (periodBasis.mem_span_iff_repr_mem ℤ p.1).mp p.2
+    have h := (periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.mem_span_iff_repr_mem ℤ p.1).mp p.2
     obtain ⟨a,ha⟩ := h 0
     obtain ⟨b,hb⟩ := h 1
     change (a:ℝ)=_ at ha
     change (b:ℝ)=_ at hb
-    refine ⟨ActualEisensteinCoordinates.eval a b, ?_⟩
+    refine ⟨ActualEisensteinCoordinates.eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b, ?_⟩
     apply Subtype.ext
-    change 3*eisEmbedding (ActualEisensteinCoordinates.eval a b)=p.1
-    rw [← periodBasis.sum_repr p.1,Fin.sum_univ_two,← ha,← hb,
-      periodBasis_zero,periodBasis_one,eisEmbedding_eval]
+    change 3*eisEmbedding_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 (ActualEisensteinCoordinates.eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b)=p.1
+    rw [← periodBasis_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004.sum_repr p.1,Fin.sum_univ_two,← ha,← hb,
+      periodBasis_zero_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004,periodBasis_one_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004,eisEmbedding_eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
     simp only [Complex.real_smul,Complex.ofReal_intCast]
     ring
 
-def periodEquiv : O ≃ periodLattice := Equiv.ofBijective _ periodPoint_bijective
+def periodEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 : O ≃ periodLattice_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 := Equiv.ofBijective _ periodPoint_bijective_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004
 
 
 end CubicEisenstein

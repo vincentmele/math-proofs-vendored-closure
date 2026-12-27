@@ -6,6 +6,8 @@ By abcdefg, published 2026-10-12 12:32 UTC.
 Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
   (This bundle is dated 2026-10-12 12:32 UTC.)
 Mechanical edits: this comment only. Otherwise the bundle, byte for byte.
+Renamed on 2026-12-27 (duplicate names; the owner's decision of that day): 63 occurrences of 21 constants of the PNT_Kadiri_HeckeBridge bundles, 8 of them declared here, given the suffix `_vendored_<bundle>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Definitions.Def_HeckeSevenEighths
 import Definitions.Def_PNT_Kadiri_HeckeBridge_433_0004
@@ -103,48 +105,48 @@ open ActualEisensteinCubic
 
 
 
-def FactorsModulo (Q : Ideal ActualEisensteinCubic.O) (Ψ : ActualEisensteinCubic.O→*ℂ) : Prop :=
-  ∀x y : ActualEisensteinCubic.O,x-y∈Q → Ψ x=Ψ y
+def FactorsModulo_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 (Q : Ideal ActualEisensteinCubic.O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001) (Ψ : ActualEisensteinCubic.O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001→*ℂ) : Prop :=
+  ∀x y : ActualEisensteinCubic.O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001,x-y∈Q → Ψ x=Ψ y
 
 
 end
 
 open ActualEisensteinCubic
-open ActualEisensteinCoordinates (eval coords eval_coords)
-open ShortDraftLatticeCount (qNat qO_nonneg coords_eval)
+open ActualEisensteinCoordinates (eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 eval_coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001)
+open ShortDraftLatticeCount (qNat_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 qO_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 coords_eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002)
 
-lemma norm_eval_mod (m : ℕ) (a b : ℤ) :
-    (Ideal.absNorm (Ideal.span {eval a b}) : ZMod m)=
+lemma norm_eval_mod_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 (m : ℕ) (a b : ℤ) :
+    (Ideal.absNorm (Ideal.span {eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b}) : ZMod m)=
       (a : ZMod m)^2-(a : ZMod m)*(b : ZMod m)+(b : ZMod m)^2 := by
-  have hi : (Ideal.absNorm (Ideal.span {eval a b}) : ℤ)=a^2-a*b+b^2 := by
-    rw [←qNat_eq_absNorm_span]
-    change ((ShortDraftLatticeCount.q (coords (eval a b))).toNat : ℤ)=_
-    rw [Int.toNat_of_nonneg (qO_nonneg _),coords_eval]
+  have hi : (Ideal.absNorm (Ideal.span {eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b}) : ℤ)=a^2-a*b+b^2 := by
+    rw [←qNat_eq_absNorm_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004]
+    change ((ShortDraftLatticeCount.q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 (eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 a b))).toNat : ℤ)=_
+    rw [Int.toNat_of_nonneg (qO_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 _),coords_eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002]
     rfl
   have hz := congrArg (fun k : ℤ => (k : ZMod m)) hi
   push_cast at hz
   exact hz
 
-theorem normCharacter_factorsModulo {m : ℕ} (χ : DirichletCharacter ℂ m) :
-    FactorsModulo (Ideal.span {(m : ActualEisensteinCubic.O)}) (InitialMeanSquare.normCharacter χ) := by
+theorem normCharacter_factorsModulo_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 {m : ℕ} (χ : DirichletCharacter ℂ m) :
+    FactorsModulo_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 (Ideal.span {(m : ActualEisensteinCubic.O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001)}) (InitialMeanSquare.normCharacter_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 χ) := by
   intro x y hxy
   obtain ⟨z,hz⟩ := Ideal.mem_span_singleton.mp hxy
-  let c := (coords y).1
-  let d := (coords y).2
-  let e := (coords z).1
-  let f := (coords z).2
-  have hy : y=eval c d := (eval_coords y).symm
-  have hx : x=eval (c+(m : ℤ)*e) (d+(m : ℤ)*f) := by
+  let c := (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 y).1
+  let d := (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 y).2
+  let e := (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 z).1
+  let f := (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 z).2
+  have hy : y=eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 c d := (eval_coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 y).symm
+  have hx : x=eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 (c+(m : ℤ)*e) (d+(m : ℤ)*f) := by
     calc
-      x=y+(m : ActualEisensteinCubic.O)*z := by linear_combination hz
-      _=eval (c+(m : ℤ)*e) (d+(m : ℤ)*f) := by
-        rw [hy,←eval_coords z]
-        dsimp [eval,c,d,e,f]
+      x=y+(m : ActualEisensteinCubic.O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001)*z := by linear_combination hz
+      _=eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 (c+(m : ℤ)*e) (d+(m : ℤ)*f) := by
+        rw [hy,←eval_coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 z]
+        dsimp [eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001,c,d,e,f]
         push_cast
         ring
   change χ (Ideal.absNorm (Ideal.span {x}))=χ (Ideal.absNorm (Ideal.span {y}))
   congr 1
-  rw [hx,hy,norm_eval_mod,norm_eval_mod]
+  rw [hx,hy,norm_eval_mod_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005,norm_eval_mod_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005]
   simp
 
 
@@ -178,20 +180,20 @@ namespace ShortDraftLatticeCount
 
 open ActualEisensteinCoordinates
 
-noncomputable def rowNormBall (H : ℕ) : Finset O := by
+noncomputable def rowNormBall_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 (H : ℕ) : Finset O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 := by
   classical
   let I : Finset ℤ := Finset.Icc (-((H : ℤ) + 1)) ((H : ℤ) + 1)
-  exact (I.product I).image (fun v => eval v.1 v.2)
+  exact (I.product I).image (fun v => eval_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 v.1 v.2)
 
-theorem mem_rowNormBall_of_qNat_le (H : ℕ) (u : O)
-    (h : qNat u ≤ H) : u ∈ rowNormBall H := by
+theorem mem_rowNormBall_of_qNat_le_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 (H : ℕ) (u : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001)
+    (h : qNat_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 u ≤ H) : u ∈ rowNormBall_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 H := by
   classical
-  have hq : q (coords u) ≤ (H : ℤ) := by
-    change (q (coords u)).toNat ≤ H at h
-    have hnonneg := qO_nonneg u
+  have hq : q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 u) ≤ (H : ℤ) := by
+    change (q_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 u)).toNat ≤ H at h
+    have hnonneg := qO_nonneg_vendored_Def_PNT_Kadiri_HeckeBridge_433_0002 u
     omega
-  let a := (coords u).1
-  let b := (coords u).2
+  let a := (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 u).1
+  let b := (coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 u).2
   have hab : a ^ 2 - a * b + b ^ 2 ≤ (H : ℤ) := hq
   obtain ⟨ha2, hb2⟩ := coordinate_squares a b (H : ℤ)
     (by positivity) hab
@@ -200,18 +202,18 @@ theorem mem_rowNormBall_of_qNat_le (H : ℕ) (u : O)
   have haU : a ≤ (H : ℤ) + 1 := by nlinarith [sq_nonneg (H : ℤ)]
   have hbL : -((H : ℤ) + 1) ≤ b := by nlinarith [sq_nonneg (H : ℤ)]
   have hbU : b ≤ (H : ℤ) + 1 := by nlinarith [sq_nonneg (H : ℤ)]
-  unfold rowNormBall
+  unfold rowNormBall_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005
   apply Finset.mem_image.mpr
-  refine ⟨coords u, ?_, eval_coords u⟩
+  refine ⟨coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 u, ?_, eval_coords_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001 u⟩
   exact Finset.mem_product.mpr
     ⟨Finset.mem_Icc.mpr ⟨haL, haU⟩,
      Finset.mem_Icc.mpr ⟨hbL, hbU⟩⟩
 
-theorem mem_rowNormBall_of_absNorm_le (H : ℕ) (u : O)
+theorem mem_rowNormBall_of_absNorm_le_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 (H : ℕ) (u : O_vendored_Def_PNT_Kadiri_HeckeBridge_433_0001)
     (h : Ideal.absNorm (Ideal.span {u}) ≤ H) :
-    u ∈ rowNormBall H := by
-  apply mem_rowNormBall_of_qNat_le
-  simpa only [ActualEisensteinCubic.qNat_eq_absNorm_span] using h
+    u ∈ rowNormBall_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 H := by
+  apply mem_rowNormBall_of_qNat_le_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005
+  simpa only [ActualEisensteinCubic.qNat_eq_absNorm_span_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004] using h
 
 end ShortDraftLatticeCount
 
@@ -231,7 +233,7 @@ open scoped BigOperators
 namespace SevenEighths.HeckeFamily
 
 
-def Character.ofResidue (M : Ideal O) (hM : M ≠ ⊥)
+def Character.ofResidue_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 (M : Ideal O) (hM : M ≠ ⊥)
     (χ : MulChar (O ⧸ M) ℂ)
     (hu : ∀ u : Oˣ, χ (Ideal.Quotient.mk M (u : O)) = 1) : Character := by
   letI : Finite (O ⧸ M) := Ring.HasFiniteQuotients.finiteQuotient hM
@@ -265,11 +267,11 @@ theorem elementCoeff_add_period_mul (χ : Character) (z w : O) :
     elementCoeff χ (z + (χ.period : O) * w) = elementCoeff χ z := by
   simp [elementCoeff, map_add, map_mul, quotient_period χ]
 
-theorem periodicCoeff_eq_elementCoeff (χ : Character) (n : ℤ × ℤ) :
-    HeckeTheta.periodicCoeff (coefficients χ) n =
+theorem periodicCoeff_eq_elementCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0005 (χ : Character) (n : ℤ × ℤ) :
+    HeckeTheta.periodicCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 (coefficients χ) n =
       elementCoeff χ (coordinateElement n.1 n.2) := by
-  obtain ⟨p, rfl⟩ := (HeckeTheta.residueEquiv χ.period).symm.surjective n
-  simp only [HeckeTheta.periodicCoeff, Equiv.apply_symm_apply, coefficients]
+  obtain ⟨p, rfl⟩ := (HeckeTheta.residueEquiv_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004 χ.period).symm.surjective n
+  simp only [HeckeTheta.periodicCoeff_vendored_Def_PNT_Kadiri_HeckeBridge_433_0004, Equiv.apply_symm_apply, coefficients]
   change elementCoeff χ (coordinateElement p.1.1 p.1.2) =
     elementCoeff χ (coordinateElement (p.2.1 * (χ.period : ℤ) + p.1.1)
       (p.2.2 * (χ.period : ℤ) + p.1.2))
