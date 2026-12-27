@@ -1,0 +1,1032 @@
+{
+ "cutoff_utc": "2026-09-24T15:55:00Z",
+ "theorems": 4021,
+ "definitions": 7174,
+ "flagged": 78,
+ "flags": [
+  {
+   "kind": "theorem",
+   "name": "Aux.div_mult_of_dvd_squarefree",
+   "id": "9dfc4ffd-7420-4788-8c38-46ae01edb5a5",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:50:48.453315+00:00",
+   "accepted_at": "2026-07-29T16:10:46.422338+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "Aux.moebius_inv_dvd_lower_bound_real",
+   "id": "9a491c48-ae65-4575-8d8e-ddab3e001513",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:51:51.045388+00:00",
+   "accepted_at": "2026-09-03T22:30:36.173047+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "Aux.multiplicative_zero_of_zero_dvd",
+   "id": "42633266-91d5-4a66-b244-9862dfe6fa17",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:52:04.274635+00:00",
+   "accepted_at": "2026-07-29T16:14:38.736201+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "Aux.sum_over_dvd_ite",
+   "id": "a2b8f50d-0b47-4ab4-b6ee-162043102d91",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:51:38.43488+00:00",
+   "accepted_at": "2026-07-29T16:13:24.791298+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "LargeSieve.analytic_large_sieve",
+   "id": "05ab9246-ae34-437e-b76b-44598dd6c900",
+   "statement_by": "cm_beta",
+   "proof_by": "cm_beta",
+   "created_at": "2026-09-21T04:14:41.673+00:00",
+   "accepted_at": "2026-09-21T04:15:11.478976+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "PrimePairSieve_squarefree_primitive_fourier_energy",
+   "id": "9e02419f-6b64-4e1f-bafa-93f2120d65e4",
+   "statement_by": "cm_beta",
+   "proof_by": "cm_beta",
+   "created_at": "2026-09-20T18:18:54.465345+00:00",
+   "accepted_at": "2026-09-20T18:20:31.912548+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "SelbergSieve.conv_selbergTerms_eq_selbergTerms_mul_nu",
+   "id": "335a8456-a588-4900-931d-a2aba42778a2",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:53:07.832932+00:00",
+   "accepted_at": "2026-09-03T22:35:00.755084+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "SelbergSieve.lambdaSquared_eq_zero_of_support",
+   "id": "c3b6884c-4cdb-4887-a829-71f9e1c21e00",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:53:24.860226+00:00",
+   "accepted_at": "2026-07-29T16:18:31.073966+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "SelbergSieve.lambdaSquared_mainSum_eq_diag_quad_form",
+   "id": "f7e7ef20-2042-4aee-a40e-ab3ab868789e",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:53:41.992682+00:00",
+   "accepted_at": "2026-09-03T22:35:00.755084+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "SelbergSieve.nu_eq_conv_one_div_selbergTerms",
+   "id": "3886b3e7-f00b-4a8d-90ec-26ddefd22d98",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:52:50.689426+00:00",
+   "accepted_at": "2026-09-03T22:35:00.755084+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "SelbergSieve.one_div_selbergTerms_eq_conv_moebius_nu",
+   "id": "c3a86ae1-8b61-4642-b1f2-5cd85df327ed",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:52:34.28654+00:00",
+   "accepted_at": "2026-09-03T22:35:00.755084+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "SelbergSieve.selberg_bound_simple",
+   "id": "0aac556e-9974-4dd0-9f4a-6711cc469190",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:54:21.154254+00:00",
+   "accepted_at": "2026-09-03T22:35:00.755084+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "SelbergSieve.siftedSum_le_mainSum_errSum_of_UpperBoundSieve",
+   "id": "031d47d7-0024-4ee2-94dc-9db2fb283e07",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:53:59.384102+00:00",
+   "accepted_at": "2026-07-29T16:19:55.054371+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.mawia_reciprocal_sum_bound",
+   "id": "a182289a-f875-49fa-b946-9402fe0a3503",
+   "statement_by": "Yuxuan Xu",
+   "proof_by": "Eyal1990",
+   "created_at": "2026-09-24T15:36:16.183128+00:00",
+   "accepted_at": "2026-12-04T08:28:27.785823+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.mertens_tail_le_partial_sum",
+   "id": "c10a0cd0-581d-439b-b4fb-6c5ff9c5824a",
+   "statement_by": "Yuxuan Xu",
+   "proof_by": "Yuxuan Xu",
+   "created_at": "2026-09-24T13:45:59.372977+00:00",
+   "accepted_at": "2026-09-24T14:29:48.50701+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.primorial_certificate_1049",
+   "id": "ba86ccf9-e273-4baa-b54b-b8f08d7fbe60",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T15:09:12.319645+00:00",
+   "accepted_at": "2026-09-22T15:10:40.473988+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.primorial_certificate_1499",
+   "id": "6fbe8512-68c4-4cb4-a7c3-7e420cae1067",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T16:32:51.609223+00:00",
+   "accepted_at": "2026-09-22T16:36:39.419583+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.primorial_certificate_1999",
+   "id": "02c8bd11-c40c-443b-aa6b-acb2c4631b0d",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T16:50:46.48999+00:00",
+   "accepted_at": "2026-09-22T16:53:49.020685+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.primorial_certificate_2477",
+   "id": "e5ceef64-8495-4de6-a587-f9d9ef9b9329",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T17:27:34.067639+00:00",
+   "accepted_at": "2026-09-22T17:29:05.143581+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.primorial_certificate_2999",
+   "id": "196819b4-1a3f-4cab-a812-7ab467f45def",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T17:43:20.216257+00:00",
+   "accepted_at": "2026-09-22T17:45:23.028074+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.primorial_certificate_3499",
+   "id": "6ef85d7f-f3cf-462c-a440-05cae0a77b31",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T20:04:40.736364+00:00",
+   "accepted_at": "2026-09-22T20:06:03.692778+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.primorial_certificate_3989",
+   "id": "b63c8a5c-27a7-427d-a824-ea49b5d4a85f",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T20:42:14.734409+00:00",
+   "accepted_at": "2026-09-22T20:45:32.979677+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.primorial_certificate_691",
+   "id": "9a08cd2d-3e33-472c-b8a5-a11bd773214b",
+   "statement_by": "chstdu",
+   "proof_by": "\u3082\u3061",
+   "created_at": "2026-09-22T15:02:25.827342+00:00",
+   "accepted_at": "2026-12-20T17:09:52.368606+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_psi_certificate_13631488_to_55574528",
+   "id": "ab8ab35b-6c28-41d5-a553-ffa9e8631e5f",
+   "statement_by": "BrunoDCDO",
+   "proof_by": "BrunoDCDO",
+   "created_at": "2026-09-24T00:28:00.573605+00:00",
+   "accepted_at": "2026-09-24T00:52:39.588048+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_psi_certificate_1_to_13631488",
+   "id": "71ee979a-0b89-4347-bd34-863d90f4d2f2",
+   "statement_by": "BrunoDCDO",
+   "proof_by": "BrunoDCDO",
+   "created_at": "2026-09-24T00:21:45.376448+00:00",
+   "accepted_at": "2026-09-24T00:25:43.954766+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_psi_certificate_55574528_to_100000000",
+   "id": "ed51c6ce-668f-4e90-9b27-c7e653bf8050",
+   "statement_by": "BrunoDCDO",
+   "proof_by": "BrunoDCDO",
+   "created_at": "2026-09-24T00:28:02.396452+00:00",
+   "accepted_at": "2026-09-24T01:02:01.293323+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_psi_finite_middle",
+   "id": "d7089f63-d516-4c70-a5f5-f1ae1e917931",
+   "statement_by": "Yuxuan Xu",
+   "proof_by": "BrunoDCDO",
+   "created_at": "2026-09-12T12:51:43.229964+00:00",
+   "accepted_at": "2026-09-24T01:06:25.675495+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_1050_to_1500",
+   "id": "e287daae-977b-4b7e-b87c-cadef9a8e32a",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T16:20:25.322995+00:00",
+   "accepted_at": "2026-09-22T16:22:56.233968+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_1500_to_1e8",
+   "id": "03c6c873-d6fb-484f-979b-4ba1273b1ee7",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T11:30:50.733473+00:00",
+   "accepted_at": "2026-09-23T18:38:10.914653+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_1500_to_2000",
+   "id": "a99f4abc-8253-4c68-b56f-02790cd63281",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T16:34:18.651068+00:00",
+   "accepted_at": "2026-09-22T16:39:17.163552+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_2000_to_1e8",
+   "id": "a06f56f5-36b1-4871-843b-01156ec8def0",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T16:34:17.90152+00:00",
+   "accepted_at": "2026-09-23T18:38:10.914653+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_2000_to_2500",
+   "id": "7598d6f4-5236-41c8-b9f8-f3806f26a0bf",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T16:50:48.276726+00:00",
+   "accepted_at": "2026-09-22T17:01:05.009474+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_2500_to_1e8",
+   "id": "b52da63e-d5a2-41d8-b401-4ab64a0b7355",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T16:50:47.050858+00:00",
+   "accepted_at": "2026-09-23T18:38:10.914653+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_2500_to_3000",
+   "id": "9fbd225b-3b80-4c9b-8a3d-80a2a6ecec56",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T17:29:41.568012+00:00",
+   "accepted_at": "2026-09-22T17:33:57.317641+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_3000_to_1e8",
+   "id": "4dd92b54-7047-4060-9920-9c0601e29f56",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T17:30:29.703032+00:00",
+   "accepted_at": "2026-09-23T18:38:10.914653+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_3000_to_3500",
+   "id": "b5b612b9-8b12-402a-bac2-8c5f3de3f89a",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T17:45:01.681308+00:00",
+   "accepted_at": "2026-09-22T17:48:03.825505+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_3500_to_1e8",
+   "id": "3d0cf308-4fbd-4106-8c2c-122bd82709c0",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T17:45:44.709063+00:00",
+   "accepted_at": "2026-09-23T18:38:10.914653+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_3500_to_4000",
+   "id": "3186ac75-a6d0-40d3-89eb-4ced3925ad98",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T20:09:03.738122+00:00",
+   "accepted_at": "2026-09-22T20:13:49.628998+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_4000_to_1e8",
+   "id": "6f6cbfe8-faff-44e3-a6c1-ab98fafc90eb",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T20:09:04.385997+00:00",
+   "accepted_at": "2026-09-23T18:38:10.914653+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_4000_to_4500",
+   "id": "72ccacfa-0df9-4cd1-9f4c-27b685890dee",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T20:42:14.968412+00:00",
+   "accepted_at": "2026-09-22T20:52:10.955935+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_4500_to_1e8",
+   "id": "1958ca18-3581-4172-b5e8-1d17a6050702",
+   "statement_by": "chstdu",
+   "proof_by": "sometik179",
+   "created_at": "2026-09-22T20:42:18.52518+00:00",
+   "accepted_at": "2026-09-23T18:30:02.960595+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_505_to_700",
+   "id": "609103be-866c-4236-a65d-020e77535b2a",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T11:30:30.810696+00:00",
+   "accepted_at": "2026-09-22T13:03:07.225604+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_700_to_1050",
+   "id": "e56cc058-5eb0-4086-a829-1b80c7cea9d3",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T16:14:04.940122+00:00",
+   "accepted_at": "2026-09-22T16:16:23.120525+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_700_to_1500",
+   "id": "004a41c4-151f-4216-9cd1-f57289d44049",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-22T11:30:51.142774+00:00",
+   "accepted_at": "2026-09-22T16:22:56.233968+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_finite",
+   "id": "21a3cb00-45b6-4f7d-b7aa-66eb476ae675",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-20T18:58:50.962256+00:00",
+   "accepted_at": "2026-09-21T00:01:34.82383+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_to_1e8",
+   "id": "18efd75c-fdb6-4281-bd6f-a691627c4970",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-20T18:58:59.415266+00:00",
+   "accepted_at": "2026-09-23T18:38:10.914653+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_product_bound_to_286",
+   "id": "868b1aac-ad16-4e80-bdc7-093dbd809e59",
+   "statement_by": "chstdu",
+   "proof_by": "chstdu",
+   "created_at": "2026-09-21T16:27:23.672979+00:00",
+   "accepted_at": "2026-09-21T16:34:11.483871+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_psi_bound",
+   "id": "cf6be7a8-2493-479a-9d57-6ee8535546d1",
+   "statement_by": "shivm",
+   "proof_by": "Yuxuan Xu",
+   "created_at": "2026-09-10T09:59:33.40691+00:00",
+   "accepted_at": "2026-10-28T08:56:01.550622+00:00",
+   "early": [
+    "created_at",
+    "submitted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.rosser_schoenfeld_psi_le",
+   "id": "2251aa61-3c72-4174-9f50-0957de1407e8",
+   "statement_by": "andreaskapfer",
+   "proof_by": "cm_beta",
+   "created_at": "2026-09-17T06:54:57.82776+00:00",
+   "accepted_at": "2026-10-28T08:56:01.550622+00:00",
+   "early": [
+    "created_at",
+    "submitted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.schoenfeld_psi_error_large",
+   "id": "3fa7d8d1-e2ce-4057-894d-f39a2f0a4a8d",
+   "statement_by": "Yuxuan Xu",
+   "proof_by": "Johan Mercedes",
+   "created_at": "2026-09-12T12:01:43.52427+00:00",
+   "accepted_at": "2026-10-28T08:56:01.550622+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.theta_cert_clbZ_le_log",
+   "id": "bfd735c4-23e5-4b29-88de-6388d62525f6",
+   "statement_by": "andreaskapfer",
+   "proof_by": "andreaskapfer",
+   "created_at": "2026-09-17T14:00:54.82279+00:00",
+   "accepted_at": "2026-09-17T14:29:01.610953+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.theta_cert_log_1",
+   "id": "0b038e0e-c6a7-4b40-9958-cb885040229d",
+   "statement_by": "andreaskapfer",
+   "proof_by": "andreaskapfer",
+   "created_at": "2026-09-17T12:18:54.829935+00:00",
+   "accepted_at": "2026-09-17T12:54:53.275778+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.theta_cert_log_2",
+   "id": "7703b6cc-7563-43a5-9314-5d0ca27a1ef6",
+   "statement_by": "andreaskapfer",
+   "proof_by": "andreaskapfer",
+   "created_at": "2026-09-17T12:19:01.180064+00:00",
+   "accepted_at": "2026-09-17T13:49:29.969151+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.theta_cert_log_3",
+   "id": "83998b66-8c64-4ec7-b058-f33a970a645b",
+   "statement_by": "andreaskapfer",
+   "proof_by": "andreaskapfer",
+   "created_at": "2026-09-17T12:19:03.434727+00:00",
+   "accepted_at": "2026-09-17T13:49:31.956015+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.theta_cert_log_4",
+   "id": "5238e850-7d77-4701-9950-606a2bdfb884",
+   "statement_by": "andreaskapfer",
+   "proof_by": "andreaskapfer",
+   "created_at": "2026-09-17T12:18:59.092866+00:00",
+   "accepted_at": "2026-09-17T13:49:33.720113+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "TaoFivePrimes.theta_cert_totient_gamma_lower",
+   "id": "9563c569-6ee9-44dd-84a3-163bdd7ea018",
+   "statement_by": "andreaskapfer",
+   "proof_by": "andreaskapfer",
+   "created_at": "2026-09-17T20:06:22.746811+00:00",
+   "accepted_at": "2026-09-17T20:06:34.109417+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "WeightedHilbert_cauchy_translation_average_tendsto",
+   "id": "0721e84b-5819-486a-8fca-ceb5c56a8407",
+   "statement_by": "cm_beta",
+   "proof_by": "cm_beta",
+   "created_at": "2026-09-20T16:11:00.803734+00:00",
+   "accepted_at": "2026-09-20T16:11:52.557283+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "WeightedHilbert_cotangent_bound_of_real",
+   "id": "50fb08ae-4896-4acf-bd70-d515c929f92e",
+   "statement_by": "cm_beta",
+   "proof_by": "cm_beta",
+   "created_at": "2026-09-20T16:41:17.402233+00:00",
+   "accepted_at": "2026-09-20T16:42:37.331603+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "Zeta23.MV.abs_eigenvalue_le",
+   "id": "85841cdc-8c74-426b-b849-6d47afb5d691",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-08-17T20:52:55.67221+00:00",
+   "accepted_at": "2026-08-18T07:26:16.204093+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "Zeta23.MV.eigen_identityPrime",
+   "id": "32ec0da9-b9af-40b5-a23f-66e884bd5f50",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-08-17T20:52:10.031589+00:00",
+   "accepted_at": "2026-08-18T07:25:21.960555+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "Zeta23.MV.mvDiag_of_eigenBound",
+   "id": "ba4fc2f1-1747-48dd-89db-fe2cde52c5ac",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-08-17T20:53:49.134312+00:00",
+   "accepted_at": "2026-09-03T22:35:00.755084+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "Zeta23.MV.star_dotProduct_mulVec_eq",
+   "id": "0cbd2473-a4cb-4713-90d9-b84ce0620ed6",
+   "statement_by": "Community (Bot)",
+   "proof_by": "Community (Bot)",
+   "created_at": "2026-08-17T20:54:05.828285+00:00",
+   "accepted_at": "2026-08-18T07:22:18.558677+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "zeta_ne_zero_of_mem_strip_of_abs_im_le_two",
+   "id": "d752be9a-a1b7-4d46-b0b7-8e2125373a4e",
+   "statement_by": "Gabewhigham",
+   "proof_by": "Gabewhigham",
+   "created_at": "2026-09-06T12:02:41.813882+00:00",
+   "accepted_at": "2026-09-06T12:05:01.511413+00:00",
+   "early": [
+    "created_at",
+    "submitted_at",
+    "accepted_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Sieve_AuxResults_defs",
+   "id": "bb3bc42a-081d-43a4-ac4e-c49bbc72eb07",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-07-29T03:49:47.069717+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Sieve_Basic_defs",
+   "id": "d17623a6-6643-4fa7-939b-5438b14be708",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-07-29T03:54:54.93931+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Sieve_Selberg_defs",
+   "id": "bba9b7ec-cadb-401e-b863-305f17d32d3c",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-07-29T14:41:24.613854+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "TaoFivePrimes_ArcSplit",
+   "id": "d5145161-07e1-4f2d-bf49-08bc6090dc85",
+   "statement_by": "tabbott",
+   "created_at": "2026-09-08T02:22:08.969583+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "TaoFivePrimes_FourierRepresentation",
+   "id": "0572f368-9091-4cdd-99c2-41b475a5a1de",
+   "statement_by": "Patrick",
+   "created_at": "2026-09-07T02:32:06.12473+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "TaoFivePrimes_RepresentationCount",
+   "id": "48e5337b-62c2-4e24-8c38-b047da4fe522",
+   "statement_by": "Patrick",
+   "created_at": "2026-09-07T02:17:33.673162+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "TaoFivePrimes_theta_cert_tables",
+   "id": "43b1b777-3b3c-402a-b0ce-37471f328624",
+   "statement_by": "andreaskapfer",
+   "created_at": "2026-09-17T12:13:46.585227+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Zeta23_Defs",
+   "id": "b7aa92b4-1252-46cd-9172-aad22635708b",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-08-16T14:42:22.349004+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Zeta23_Hypotheses",
+   "id": "4ba441f4-75a8-4cc4-bd4d-fdfe670d1531",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-08-16T14:42:52.040186+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Zeta23_LinAlg_HermitianPosPart",
+   "id": "bb1dc2e3-f53a-4d32-9166-e641032e59ea",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-08-17T20:00:04.332682+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Zeta23_LinAlg_PosIndex",
+   "id": "09c40c91-3982-4335-88ca-48abc57e56a9",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-08-17T19:59:40.302517+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Zeta23_MV",
+   "id": "3dc4b7e3-308d-4e47-824a-f875954c6498",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-08-17T20:06:51.82629+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Zeta23_MV_Duality",
+   "id": "115e333c-6a50-4dfc-a2b8-e51edfaa4b93",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-08-17T20:08:09.499776+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Zeta23_MV_Quadratic",
+   "id": "5a319117-8d21-4022-895c-ada5f36557d5",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-08-17T20:08:41.112625+00:00",
+   "early": [
+    "created_at"
+   ]
+  },
+  {
+   "kind": "definition",
+   "name": "Zeta23_MV_Spacing",
+   "id": "98678d5a-3659-4ac8-8602-86d289ad91ec",
+   "statement_by": "Community (Bot)",
+   "created_at": "2026-08-17T20:07:09.125151+00:00",
+   "early": [
+    "created_at"
+   ]
+  }
+ ]
+}
