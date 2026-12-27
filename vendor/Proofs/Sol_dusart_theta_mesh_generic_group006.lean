@@ -1,0 +1,14 @@
+/- Vendored from Prove2Me (https://prove2.me) by tools/generate_lake.py of math-proofs.
+Accepted proof of theorem `dusart_theta_mesh_generic_group006`, Prove2Me theorem a6194b4b-88dd-4c3a-a82f-132d34278b40
+  https://prove2.me/theorems/a6194b4b-88dd-4c3a-a82f-132d34278b40
+Submission 8364545e-6a54-479c-aebe-1905bf01531d by abcdefg,
+  submitted 2026-10-17 01:05 UTC, accepted 2026-10-17 01:07 UTC.
+Statement by abcdefg, published 2026-10-17 01:05 UTC.
+Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
+  (This proof is dated 2026-10-17 01:07 UTC.)
+Mechanical edits: this comment; `theorem solution` renamed
+  `_root_.P2MRelease.sol_dusart_theta_mesh_generic_group006`;
+  0 other top-level named declarations made `private`. Otherwise the accepted text, byte for byte.
+-/
+import Definitions.Def_dusart_mesh_upper_group006
+theorem _root_.P2MRelease.sol_dusart_theta_mesh_generic_group006 : DusartNumeric.GenericSpec 112582912 114680064 112576881613652 114671748283717 := DusartFinitePlain.g6

@@ -1,0 +1,63 @@
+/- Vendored from Prove2Me (https://prove2.me) by tools/generate_lake.py of math-proofs.
+Theorem `RSInt.continuousAt_rsH_cpow_zero`, Prove2Me theorem 6275e7bc-ae55-41fc-9c14-7511bc8da4ea
+  https://prove2.me/theorems/6275e7bc-ae55-41fc-9c14-7511bc8da4ea
+Statement by Johan Mercedes, published 2026-10-28 05:51 UTC.
+Proof used: accepted submission fbeafb38-dfc4-4860-a5cd-b1773e9921ce by Johan Mercedes,
+  submitted 2026-10-28 05:51 UTC, accepted 2026-10-28 05:53 UTC;
+  its module is `vendor/Proofs/Sol_RSInt_continuousAt_rsH_cpow_zero.lean`.
+Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
+  (This statement is dated 2026-10-28 05:51 UTC.)
+Mechanical edits: this comment; two import lines added (`P2MRelease.Close` and the proof module); the
+  single `sorry` replaced by `p2m_close @P2MRelease.sol_RSInt_continuousAt_rsH_cpow_zero`. Otherwise the published
+  preamble and formal statement, byte for byte.
+-/
+import Definitions.Def_ArdaRH65K_RS_Fold
+import Definitions.Def_ArdaRH65K_RS_Kernel
+import Definitions.Def_ArdaRH65K_RS_Mellin
+import Definitions.Def_ArdaRH65K_RS_Strip
+import Mathlib
+import Theorems.Thm_RSInt_deriv_rsD_int_ne_zero
+import P2MRelease.Close
+import Proofs.Sol_RSInt_continuousAt_rsH_cpow_zero
+/-  RS_Fold.lean -- lane RS, ANDURIL brick B2 (the Riemann-Siegel integral), part 4:
+    the chi-side line.  Mathlib-only (imports `RS_Mellin`).
+
+    ## Contents (no `sorry`, no `native_decide`, no new axioms)
+
+      * `norm_cpow_le_exp` : ‖x^w‖ <= e^{pi |Im w|} e^{Re w ‖x‖} for Re w >= 0 (growth of x^w).
+      * `continuousAt_rsH_cpow_zero` : for Re s > 2 the chi-side integrand rsH(x) x^(s-1) is
+        continuous at the pole x = 0 of rsH (removable via dslope, value 0).
+      * `lineDn_zero_fold` : FOLDING.  For Re s > 2 the chi-side integral along the line through 0
+        is (1 + e^{i pi s}) times the half-line integral:
+            lineDn 0 (rsH x^(s-1)) = (1 + e^{i pi s}) rsHR s
+        (rsH is odd, and (-x)^(s-1) = x^(s-1) e^{i pi (s-1)} on that line).
+      * `lineDn_zero_eq` : the line through 0 may be moved to any c in (0, 1) (strip Cauchy; the
+        pole at 0 sits on the boundary and is harmless for Re s > 2).
+      * `lineDn_eq_fold` : lineDn c (rsH x^(s-1)) = (1 + e^{i pi s}) rsHR s, 0 < c < 1, Re s > 2.
+
+    conjecture1_proved = False.
+-/
+
+
+open Complex MeasureTheory Filter Topology Set
+open scoped Real
+
+noncomputable section
+
+section
+namespace RSInt
+end RSInt
+open RSInt
+
+/-! ## 1. Growth of `x^w` -/
+
+
+
+/-! ## 2. Continuity of the chi-side integrand at 0 -/
+
+
+
+
+
+theorem RSInt.continuousAt_rsH_cpow_zero {s : ℂ} (hs : 2 < s.re) :
+    ContinuousAt (fun x => rsH x * x ^ (s - 1)) 0 := by p2m_close @P2MRelease.sol_RSInt_continuousAt_rsH_cpow_zero

@@ -1,0 +1,26 @@
+/- Vendored from Prove2Me (https://prove2.me) by tools/generate_lake.py of math-proofs.
+Theorem `TaoFivePrimes.rosser_schoenfeld_theta_lower_mid_e10_seg0067`, Prove2Me theorem dcb2d38c-22bc-4d6c-9115-7b144cba8a30
+  https://prove2.me/theorems/dcb2d38c-22bc-4d6c-9115-7b144cba8a30
+Statement by Nickrobbins95, published 2026-10-08 21:48 UTC.
+Proof used: accepted submission 1da5f71e-fb21-43ab-99f3-a122e81968cf by Nickrobbins95,
+  submitted 2026-10-08 22:17 UTC, accepted 2026-10-08 22:21 UTC;
+  its module is `vendor/Proofs/Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_mid_e10_seg0067.lean`.
+Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
+  (This statement is dated 2026-10-08 21:48 UTC.)
+Mechanical edits: this comment; two import lines added (`P2MRelease.Close` and the proof module); the
+  single `sorry` replaced by `p2m_close @P2MRelease.sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_mid_e10_seg0067`. Otherwise the published
+  preamble and formal statement, byte for byte.
+-/
+import Mathlib.NumberTheory.Chebyshev
+import P2MRelease.Close
+import Proofs.Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_mid_e10_seg0067
+
+namespace TaoFivePrimes
+
+theorem rosser_schoenfeld_theta_lower_mid_e10_seg0067
+    (hbase : (1554378528654359115971 : Real) / 2 ^ 40 <= Chebyshev.theta (1413755000 : Real))
+    (n : Nat) (h1 : 1413755000 <= n) (h2 : n <= 1420068211) :
+    (((n : Real) + 1) - 10 * Real.sqrt ((n : Real) + 1) <= Chebyshev.theta (n : Real)) /\
+      ((1561325781016046600407 : Real) / 2 ^ 40 <= Chebyshev.theta (1420068212 : Real)) := by p2m_close @P2MRelease.sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_mid_e10_seg0067
+
+end TaoFivePrimes

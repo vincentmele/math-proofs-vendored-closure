@@ -1,0 +1,29 @@
+/- Vendored from Prove2Me (https://prove2.me) by tools/generate_lake.py of math-proofs.
+Accepted proof of theorem `TaoFivePrimes.rh124p5_translation_precision_group2`, Prove2Me theorem 79842fb7-4d01-44a0-a871-6531d8601b99
+  https://prove2.me/theorems/79842fb7-4d01-44a0-a871-6531d8601b99
+Submission e1825c10-7d57-4b25-89c1-316822c49325 by Johan Mercedes,
+  submitted 2026-10-27 22:47 UTC, accepted 2026-10-27 22:48 UTC.
+Statement by Johan Mercedes, published 2026-10-27 22:46 UTC.
+Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
+  (This proof is dated 2026-10-27 22:48 UTC.)
+Mechanical edits: this comment; `theorem solution` renamed
+  `_root_.P2MRelease.sol_TaoFivePrimes_rh124p5_translation_precision_group2`;
+  0 other top-level named declarations made `private`. Otherwise the accepted text, byte for byte.
+-/
+import Definitions.Def_TaoFivePrimes_RH320TranslationArithmetic
+import Definitions.Def_TaoFivePrimes_RH124p5RoundedCoefficients14
+import Mathlib.Tactic
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option exponentiation.threshold 20000
+set_option Elab.async false
+
+theorem _root_.P2MRelease.sol_TaoFivePrimes_rh124p5_translation_precision_group2 : ∀ n : Fin 5,
+    let k := 10+n.val
+    (if k<22 then (1:ℤ) else if k<25 then 10 else if k<30 then 10^4 else 10^10) *
+      |(10^14:ℤ)*RH320TranslationArithmetic.numerator 249 (10^40) k-
+        TaoFivePrimes_RH124p5RoundedCoefficients14.getD k 0*(RH320TranslationArithmetic.denominator:ℤ)| ≤
+          (RH320TranslationArithmetic.denominator:ℤ) := by
+  intro n
+  fin_cases n <;> decide +kernel
