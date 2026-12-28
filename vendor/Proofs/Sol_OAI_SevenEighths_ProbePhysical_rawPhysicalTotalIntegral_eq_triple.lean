@@ -9,6 +9,8 @@ Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-
 Mechanical edits: this comment; `theorem solution` renamed
   `_root_.P2MRelease.sol_OAI_SevenEighths_ProbePhysical_rawPhysicalTotalIntegral_eq_triple`;
   7 other top-level named declarations made `private`. Otherwise the accepted text, byte for byte.
+Renamed on 2026-12-28 (duplicate names; the owner's decision "Rename duplicates" of 2026-12-27): 1 occurrence of 1 constant (a named `local instance` of this solution), 1 of them declared here, given the suffix `_vendored_<this module>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Mathlib
 import Lean.Elab.Tactic.Omega
@@ -113,7 +115,7 @@ local notation "O" => ActualEisensteinCubic.O
 local instance instCountableO_5_rde8f4c_1 : Countable O := ActualEisensteinCubic.latticeCoordEquiv.injective.countable
 local instance instCountableIdealO_5_rde8f4c_1 : Countable (Ideal O) := ConcretePrimeRowBridge.idealGenerator_injective.countable
 attribute [local instance] OAI.SevenEighths.ProbePhysical.instMeasurableSpaceSourceRawIndex_2
-local instance instMeasurableSingletonClassSourceRawIndex_2 (S : Finset (Ideal O)) : MeasurableSingletonClass (SourceRawIndex S) := ⟨fun _=>trivial⟩
+local instance instMeasurableSingletonClassSourceRawIndex_2_vendored_Sol_OAI_SevenEighths_ProbePhysical_rawPhysicalTotalIntegral_eq_triple (S : Finset (Ideal O)) : MeasurableSingletonClass (SourceRawIndex S) := ⟨fun _=>trivial⟩
 
 private lemma originalRawOnLines_eq_source (η : HeckeFamily.Character)
     (S : Finset (Ideal O)) (hS : ∀P∈S,P.IsMaximal) (hpS : ∀P∈S,Prime P)

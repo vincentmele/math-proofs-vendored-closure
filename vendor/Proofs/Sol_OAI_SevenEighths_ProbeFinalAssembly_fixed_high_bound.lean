@@ -9,6 +9,8 @@ Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-
 Mechanical edits: this comment; `theorem solution` renamed
   `_root_.P2MRelease.sol_OAI_SevenEighths_ProbeFinalAssembly_fixed_high_bound`;
   38 other top-level named declarations made `private`. Otherwise the accepted text, byte for byte.
+Renamed on 2026-12-28 (duplicate names; the owner's decision "Rename duplicates" of 2026-12-27): 1 occurrence of 1 constant (a named `local instance` of this solution), 1 of them declared here, given the suffix `_vendored_<this module>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Mathlib
 import Lean.Elab.Tactic.Omega
@@ -668,7 +670,7 @@ open HeckeFamily HeckeInverseAmplification ProbePhysical ProbeMellinBoundary
 open ProbeRaySlots HeckeDetectorPhysicalSelection HeckeDetectorAmplitudeFirst HeckeDetectorFiberPartition
 local notation "O" => HeckeFamily.O
 variable (M : Ideal O) [NeZero M]
-local instance instFiniteQuotientOIdeal_solutions_10 : Finite (O ⧸ M) := Ring.HasFiniteQuotients.finiteQuotient (NeZero.ne M)
+local instance instFiniteQuotientOIdeal_solutions_10_vendored_Sol_OAI_SevenEighths_ProbeFinalAssembly_fixed_high_bound : Finite (O ⧸ M) := Ring.HasFiniteQuotients.finiteQuotient (NeZero.ne M)
 variable (H : Subgroup (O ⧸ M)ˣ) (hH : RayOrthogonality.globalUnits M≤H)
 
 private theorem actual_nonfloor_rows_saving (N n : ℕ) (e eps c b A R dmin dmax rmin τ ε κ cost mesh margin loss : ℝ)

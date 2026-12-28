@@ -6,6 +6,8 @@ By dbenbenn, published 2026-10-09 02:04 UTC.
 Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
   (This bundle is dated 2026-10-09 02:04 UTC.)
 Mechanical edits: this comment only. Otherwise the bundle, byte for byte.
+Renamed on 2026-12-28 (duplicate names; the owner's decision "Rename duplicates" of 2026-12-27): 2 occurrences of 1 constant (the abbreviation `HeckeInverseAmplification.PrimeIdeal`, which makes the short name `PrimeIdeal` of a statement that opens both `HeckeInverseAmplification` and `ProbePhysical` ambiguous here), 1 of them declared here, given the suffix `_vendored_<bundle>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Mathlib
 import Lean.Elab.Tactic.Omega
@@ -2460,9 +2462,9 @@ open scoped Classical BigOperators ContDiff
 open Set Complex
 namespace SevenEighths.HeckeInverseAmplification
 open HeckeFamily HeckeDyadic
-abbrev PrimeIdeal := SmoothMobiusCorrection.PrimeIdeal
+abbrev PrimeIdeal_vendored_Def_OAIHecke78B022 := SmoothMobiusCorrection.PrimeIdeal
 
-def primeRowMap (p : FreeRow×PrimeIdeal) : NonzeroElement :=
+def primeRowMap (p : FreeRow×PrimeIdeal_vendored_Def_OAIHecke78B022) : NonzeroElement :=
   amplifiedElement ⟨p.1.val,p.1.property.1⟩ ⟨p.2.val,p.2.property.ne_zero⟩
 
 end SevenEighths.HeckeInverseAmplification

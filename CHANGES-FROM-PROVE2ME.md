@@ -387,3 +387,63 @@ import together.
 | `Proofs.Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert503` | `TFPS1.TFPS1.RosserBitMoments.Moments` (private) | `TFPS1.TFPS1.RosserBitMoments.Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert503` (private) | 36 |
 | `Proofs.Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert601` | `TFPS1.TFPS1.RosserBitMoments.Moments` (private) | `TFPS1.TFPS1.RosserBitMoments.Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert601` (private) | 36 |
 | `Proofs.Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert701` | `TFPS1.TFPS1.RosserBitMoments.Moments` (private) | `TFPS1.TFPS1.RosserBitMoments.Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert701` (private) | 36 |
+
+## Renames of 2026-12-28, third group (named `local instance` declarations and an ambiguous short name)
+
+The generator makes every top-level named declaration of a solution `private`, but not a named `local instance` or
+`scoped instance`: those stay public names, as do the instances that `deriving` makes (second group). On Prove2Me a
+solution is compiled against the platform's statement modules, which import no proof, so two solutions that declare
+the same such name never meet. Here a statement module imports its proof, and three solutions of the 7/8 zero-free
+region development declare a named `local instance` whose full name is already declared by another solution in their
+import closure; Lean stops with "has already been declared". Separately, the statement of
+`OAI.SevenEighths.ProbeCentralRepeatedProduct.repeated_weight_bound` opens both `HeckeInverseAmplification` and
+`ProbePhysical` and writes `PrimeIdeal`. On Prove2Me only `OAI.SevenEighths.ProbePhysical.PrimeIdeal` (bundle
+`Def_OAIHecke78B000`) is in its import closure; here its proof also brings in bundle `Def_OAIHecke78B022`, which
+declares `abbrev OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal`, and Lean stops with "Ambiguous term".
+
+Found by one scan of every module, before any change (2026-12-28):
+
+- the public constants of the 15,026 modules built here, read from their `.olean` files with `readModuleData`,
+  and of the 191 modules that had no build output, read from a compile of each exactly as on Prove2Me (against
+  the platform's statement modules): 958,482 constants. Clashes by kind: named `local`/`scoped` instances 3 (all
+  at declaration); names made by `deriving` 0; anonymous instances 0; structures and inductive types 0; clashes on
+  import 0. The scan also lists 165 equation and congruence lemmas that Lean generates on demand (`eq_<n>`,
+  `eq_def`, `congr_simp`): theorems of one type, which Lean accepts on import and does not generate again when
+  they are already in the environment (no module built here declares a constant that its import closure already
+  holds); they need no rename;
+- the 83,858 occurrences of an identifier that names a constant in the 191 modules (each with the constant it names
+  on Prove2Me, from the `.ilean` data of that compile; 20,406 further references are notation tokens, field
+  notation or not plain identifiers) against the constants that this repository adds to the module's import closure:
+  one ambiguity (the `PrimeIdeal` above) and no identifier whose meaning would change; and every constant named
+  by the 3,925 statement modules built here lies in the statement's import closure on Prove2Me.
+
+Renamed, each with the suffix `_vendored_<module>` and at every occurrence found by Lean's own name resolution
+(`.ilean`), as in the earlier groups:
+
+- in each of the three solutions, its own copy of the instance (the copy in the other solution is unchanged). The
+  instances are used by instance resolution only; no text names them, so the declaration is the only occurrence;
+- in bundle `Def_OAIHecke78B022`, the constant that the statement does not mean,
+  `HeckeInverseAmplification.PrimeIdeal`, at its declaration and its one use in the same bundle. No other module
+  names it.
+
+No statement changes. Controls (each compile of this repository's own file, before and after): the two solutions
+`Sol_OAI_SevenEighths_CenteredMomentEnergyCanonicalAmplifiedUniform_actual_original_subsets_amplified_power` and
+`Sol_OAI_SevenEighths_ProbePhysical_rawPhysicalTotalIntegral_eq_triple` fail with "has already been declared"
+before and compile after; a file with the statement's namespace and `open` lines, the two bundles that it imports
+on Prove2Me and `Def_OAIHecke78B022` fails with "Ambiguous term PrimeIdeal" before and compiles after (without
+`Def_OAIHecke78B022` it compiles before as well).
+
+| Module | Original name | New name | Kind | Reason | Occurrences rewritten |
+|---|---|---|---|---|---|
+| `Proofs.Sol_OAI_SevenEighths_CenteredMomentEnergyCanonicalAmplifiedUniform_actual_original_subsets_amplified_power` | `OAI.SevenEighths.CenteredMomentEnergyBandSubtypeTransport.instFiniteQuotientOIdeal_solutions` | `OAI.SevenEighths.CenteredMomentEnergyBandSubtypeTransport.instFiniteQuotientOIdeal_solutions_vendored_Sol_OAI_SevenEighths_CenteredMomentEnergyCanonicalAmplifiedUniform_actual_original_subsets_amplified_power` | named `local instance` | the same name is declared by `Proofs.Sol_OAI_SevenEighths_CenteredMomentEnergyCanonicalMainUniform_actual_main_uniform_child` and `Proofs.Sol_OAI_SevenEighths_CenteredMomentEnergyCanonicalNestedReference_nested_original_subsets_reference_paid` (in its import closure here) | 1 |
+| `Proofs.Sol_OAI_SevenEighths_ProbeFinalAssembly_fixed_high_bound` | `OAI.SevenEighths.ProbeHighRowFamily.instFiniteQuotientOIdeal_solutions_10` | `OAI.SevenEighths.ProbeHighRowFamily.instFiniteQuotientOIdeal_solutions_10_vendored_Sol_OAI_SevenEighths_ProbeFinalAssembly_fixed_high_bound` | named `local instance` | the same name is declared by `Proofs.Sol_OAI_SevenEighths_ProbeFinalAssembly_actual_high_probe_from_raw_moments` (in its import closure here) | 1 |
+| `Proofs.Sol_OAI_SevenEighths_ProbePhysical_rawPhysicalTotalIntegral_eq_triple` | `OAI.SevenEighths.ProbePhysical.instMeasurableSingletonClassSourceRawIndex_2` | `OAI.SevenEighths.ProbePhysical.instMeasurableSingletonClassSourceRawIndex_2_vendored_Sol_OAI_SevenEighths_ProbePhysical_rawPhysicalTotalIntegral_eq_triple` | named `local instance` | the same name is declared by `Proofs.Sol_OAI_SevenEighths_ProbePhysical_rawSourceOnLines_integrable` (in its import closure here) | 1 |
+| `Definitions.Def_OAIHecke78B022` | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal` | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal_vendored_Def_OAIHecke78B022` | abbrev | makes `PrimeIdeal` ambiguous in the statement of `OAI.SevenEighths.ProbeCentralRepeatedProduct.repeated_weight_bound` (which means `OAI.SevenEighths.ProbePhysical.PrimeIdeal`) | 2 |
+
+## Line ends of three statements
+
+The platform's texts of `TaoFivePrimes.rosser_schoenfeld_theta_lower_finite_large_low`, `_mid` and `_high` end the
+three lines of their formal statement with CR LF. Their statement modules here are written with LF, as the generator
+writes every text; with line ends compared as LF they are byte-identical to the platform's text. Lean reads both
+the same way. Their attribution headers do not say this (found on 2026-12-28 by `check_structure.py`, which now
+compares line ends as well).
