@@ -9,6 +9,8 @@ Licence: not confirmed; see NOTICE. This proof is dated 2026-09-23 18:30 UTC, be
 Mechanical edits: this comment; `theorem solution` renamed
   `_root_.P2MRelease.sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8`;
   331 other top-level named declarations made `private`; 1 later reference to `solution` rewritten. Otherwise the accepted text, byte for byte.
+Renamed on 2026-12-27 (duplicate names; the owner's decision of that day): 47 occurrences of 5 constants of this solution's private type `Moments`, 1 of them declared here, given the suffix `_vendored_<this module>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Mathlib.Data.Nat.Sqrt
 import Mathlib.NumberTheory.PrimeCounting
@@ -106,25 +108,25 @@ namespace RosserBitMoments
 
 open RosserBitSieve AlternativeProductMoments
 
-@[ext] private structure Moments where
+@[ext] private structure Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 where
   count : ℕ
   first : ℕ
   second : ℕ
   deriving DecidableEq, Repr
 
-private def moments (ds : List ℕ) : Moments :=
+private def moments (ds : List ℕ) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 :=
   ⟨ds.length, ds.sum, (ds.map (fun (d : ℕ) => d ^ 2)).sum⟩
 
-private def merge (s t : Moments) : Moments :=
+private def merge (s t : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 :=
   ⟨s.count + t.count, s.first + t.first, s.second + t.second⟩
 
-private def translate (offset : ℕ) (s : Moments) : Moments :=
+private def translate (offset : ℕ) (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 :=
   ⟨s.count, s.first + offset * s.count,
     s.second + 2 * offset * s.first + offset ^ 2 * s.count⟩
 
 private def packedTable : ℕ := 18472300896970103792108295030754343311462210589054640814582099618958825816112921765637552819554960025580043253363337196071510397018042133440073613070599528214959555081087759177994513208873881398958301422300628985358844335629703824674989009933744813385983504668349668413339407645329016240118311102009327559169919361752210702429893649728293932236557803946372391347786424282478245140012004923246019750498074272682481869124019625063780294997972415480522849467413156748308598193741959980512364680419185912142662080168720543223372130422252685000667222028691552391144914476582653820543415241442522565567827850971540414084963023662461454138479593909733901640282571543659792227281002640358593405226625400471739963595439608037996346958976031522266509217418626068981435972643586956604265934825153588078474541062083601584565110669452202573339800164169103872550900181154149463648375952255080306757167758906906382736410940812007907700484645358916007966298027371443379797534272791198303638115965305949698405311795153919406852986359475633446763175764573556098103639551525890208319167226087125167594382204144161586295123540456912808096572570872821701693833155843103822148960692081668132802646373741121271338591023149542977379459365527447593127745781442122554270427974619422849735484296339832731170084457029930842499657049873841177855047761694425403274812125429077333590092198933962090340380251846202809362383975418479306463890842278375332614640909801129604954946001702919968537917515644728884667828251078535570507012846902588218779713741378512607411980300476879133811456575684021346503785234617675182982977540462331832399895301441454472653688500254658691068207975085644854631617042755709815233293970628383901959051862306499230180026929443703650068362443283922131960509713762221413633617444652901862094089062362383582693974422591379320268703353694406511098994725224448
 
-private def byteMoments (byte : ℕ) : Moments :=
+private def byteMoments (byte : ℕ) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 :=
   if byte == 0 then ⟨0, 0, 0⟩ else
   if byte &&& (byte - 1) == 0 then
     let bit := Nat.log2 byte
@@ -134,7 +136,7 @@ private def byteMoments (byte : ℕ) : Moments :=
     ⟨word % 256, word / 256 % 256, word / 65536 % 256⟩
 
 /-- Depth d represents 2^(d+3) bits. Empty subtrees are skipped. -/
-private def fastMoments : ℕ → ℕ → ℕ → Moments
+private def fastMoments : ℕ → ℕ → ℕ → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8
   | 0, start, mask => translate start (byteMoments (mask % 256))
   | depth + 1, start, mask =>
     if mask == 0 then ⟨0, 0, 0⟩ else
@@ -142,10 +144,10 @@ private def fastMoments : ℕ → ℕ → ℕ → Moments
     merge (fastMoments depth start (mask % 2 ^ half))
       (fastMoments depth (start + half) (mask / 2 ^ half))
 
-private def windowMoments (mask shift len : ℕ) : Moments :=
+private def windowMoments (mask shift len : ℕ) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 :=
   fastMoments 10 1 (mask / 2 ^ shift % 2 ^ len)
 
-private def stepFromMoments (v a : ℕ) (s : Moments) : ℕ :=
+private def stepFromMoments (v a : ℕ) (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) : ℕ :=
   let ell := s.count * a - s.first
   let u := s.count * a ^ 2 - a * s.first + s.second
   let e := ell ^ 2 - s.count * a ^ 2
@@ -2678,10 +2680,10 @@ private theorem moments_shift (ds : List ℕ) (offset : ℕ) :
   induction ds with
   | nil => simp [moments, translate]
   | cons d ds ih =>
-    have hi := congrArg Moments.first ih
-    have hj := congrArg Moments.second ih
+    have hi := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.first ih
+    have hj := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.second ih
     simp only [moments, translate] at hi hj
-    apply Moments.ext
+    apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.ext
     · simp [moments, translate]
     · simp only [moments, translate, List.map_cons, List.sum_cons, List.length_cons]
       rw [hi]
@@ -2691,7 +2693,7 @@ private theorem moments_shift (ds : List ℕ) (offset : ℕ) :
       ring
 
 private theorem moments_perm {xs ys : List ℕ} (h : xs.Perm ys) : moments xs = moments ys := by
-  apply Moments.ext
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.ext
   · exact h.length_eq
   · exact h.sum_eq
   · exact (h.map (fun (d : ℕ) => d ^ 2)).sum_eq
@@ -3141,7 +3143,7 @@ open RosserBitSieve RosserBitMoments RosserMomentBridge
 open RosserPrefixBridge RosserPackedBarrier RosserLogCertificate
 open AlternativeProductMoments
 
-private theorem step_sound (a b v mask depth : ℕ) (s : Moments)
+private theorem step_sound (a b v mask depth : ℕ) (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8)
     (hvalid : (RosserPrefixParams.parameters a b v).valid = true)
     (hm : mask < 2 ^ (b - a))
     (hdepth : b - a ≤ 2 ^ depth)
@@ -3202,18 +3204,18 @@ namespace RosserPackedMoments
 
 open RosserBitMoments RosserScan
 
-private def strictMoments {α : Type} (s : Moments) (f : Moments → α) : α :=
+private def strictMoments {α : Type} (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) (f : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 → α) : α :=
   forceNat s.count fun c => forceNat s.first fun a => forceNat s.second fun b =>
     f ⟨c, a, b⟩
 
-private def bytes (mask stripe : Nat) : Nat → Moments → Moments
+private def bytes (mask stripe : Nat) : Nat → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8
   | 0, s => s
   | j + 1, s =>
     forceNat ((mask >>> j) &&& stripe) fun bit =>
       strictMoments ⟨s.count + bit, s.first + j * bit, s.second + j * j * bit⟩
         (bytes mask stripe j)
 
-private def combine (bits half : Nat) (s : Moments) : Moments :=
+private def combine (bits half : Nat) (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 :=
   let stripe := RosserBitSieve.periodicMask (2 * half) (bits / (2 * half)) *
     (2 ^ half - 1)
   forceNat stripe fun stripe =>
@@ -3224,12 +3226,12 @@ private def combine (bits half : Nat) (s : Moments) : Moments :=
      (s.second &&& stripe) + ((s.second >>> half) &&& stripe) +
        2 * half * fr + half * half * cr⟩
 
-private def reduce (bits : Nat) : Nat → Nat → Moments → Moments
+private def reduce (bits : Nat) : Nat → Nat → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8
   | 0, _, s => s
   | fuel + 1, half, s =>
     strictMoments (combine bits half s) (reduce bits fuel (2 * half))
 
-private def packedMoments (depth mask : Nat) : Moments :=
+private def packedMoments (depth mask : Nat) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 :=
   let bits := 2 ^ (depth + 3)
   forceNat (RosserBitSieve.periodicMask 8 (bits / 8)) fun stripe =>
     strictMoments (bytes mask stripe 8 ⟨0, 0, 0⟩) fun s =>
@@ -3239,17 +3241,17 @@ private def packedMoments (depth mask : Nat) : Moments :=
 
 open RosserPackedBarrier
 
-private theorem strictMoments_eq {α : Type} (s : Moments) (f : Moments → α) :
+private theorem strictMoments_eq {α : Type} (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) (f : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 → α) :
     strictMoments s f = f s := by
   cases s
   simp only [strictMoments, RosserPackedBarrier.forceNat_eq]
 
-private def packed (w n : ℕ) (f : ℕ → Moments) : Moments :=
+private def packed (w n : ℕ) (f : ℕ → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 :=
   ⟨pack (2 ^ w) n (fun i => (f i).count),
    pack (2 ^ w) n (fun i => (f i).first),
    pack (2 ^ w) n (fun i => (f i).second)⟩
 
-private def lane (mask w i : ℕ) : Moments :=
+private def lane (mask w i : ℕ) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 :=
   ⟨∑ j ∈ Finset.range w, bitValue mask (w * i + j),
    ∑ j ∈ Finset.range w, j * bitValue mask (w * i + j),
    ∑ j ∈ Finset.range w, j * j * bitValue mask (w * i + j)⟩
@@ -3292,7 +3294,7 @@ private theorem pair_extract (w n : ℕ) (hw : 0 < w) (f : ℕ → ℕ)
       Nat.div_eq_of_lt (hf (2 * i) (by omega)), Nat.zero_add,
       Nat.and_two_pow_sub_one_eq_mod, Nat.mod_eq_of_lt (hf (2 * i + 1) (by omega))]
 
-private theorem combine_sound (w n : ℕ) (hw : 0 < w) (f : ℕ → Moments)
+private theorem combine_sound (w n : ℕ) (hw : 0 < w) (f : ℕ → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8)
     (hc : ∀ i < 2 * n, (f i).count < 2 ^ w)
     (hf : ∀ i < 2 * n, (f i).first < 2 ^ w)
     (hs : ∀ i < 2 * n, (f i).second < 2 ^ w) :
@@ -3309,12 +3311,12 @@ private theorem combine_sound (w n : ℕ) (hw : 0 < w) (f : ℕ → Moments)
   obtain ⟨hsl, hsr⟩ := pair_extract w n hw (fun i => (f i).second) hs
   simp only [combine, RosserPackedBarrier.forceNat_eq, hstripe, packed]
   rw [hcl, hcr, hfl, hfr, hsl, hsr]
-  apply Moments.ext <;> simp only [merge, translate, pack_add, pack_mul] <;> ring
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.ext <;> simp only [merge, translate, pack_add, pack_mul] <;> ring
 
 private theorem lane_pair (mask w i : ℕ) :
     lane mask (2 * w) i = merge (lane mask w (2 * i))
       (translate w (lane mask w (2 * i + 1))) := by
-  apply Moments.ext
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.ext
   · exact blockSum_pair (bitValue mask) w i
   · simp only [lane, merge, translate]
     rw [show 2 * w = w + w by omega, Finset.sum_range_add]
@@ -3352,7 +3354,7 @@ private theorem lane_pair (mask w i : ℕ) :
     rw [hsum]
     ring
 
-private theorem bytes_eq (mask stripe j : ℕ) (s : Moments) :
+private theorem bytes_eq (mask stripe j : ℕ) (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) :
     bytes mask stripe j s =
       ⟨s.count + ∑ i ∈ Finset.range j, ((mask >>> i) &&& stripe),
        s.first + ∑ i ∈ Finset.range j, i * ((mask >>> i) &&& stripe),
@@ -3361,7 +3363,7 @@ private theorem bytes_eq (mask stripe j : ℕ) (s : Moments) :
   | zero => simp [bytes]
   | succ j ih =>
     simp only [bytes, RosserPackedBarrier.forceNat_eq, strictMoments_eq, ih, Finset.sum_range_succ]
-    apply Moments.ext <;> dsimp only <;> ring
+    apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.ext <;> dsimp only <;> ring
 
 private theorem pack_sum (q n terms : ℕ) (f : ℕ → ℕ → ℕ) :
     pack q n (fun i => ∑ j ∈ Finset.range terms, f i j) =
@@ -3396,7 +3398,7 @@ private theorem bytes_sound (mask n : ℕ) (hm : mask < 2 ^ (8 * n)) :
     bytes mask (RosserBitSieve.periodicMask 8 n) 8 ⟨0, 0, 0⟩ =
       packed 8 n (lane mask 8) := by
   rw [bytes_eq]
-  apply Moments.ext <;> simp only [packed, lane, Nat.zero_add, pack_sum]
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.ext <;> simp only [packed, lane, Nat.zero_add, pack_sum]
   · apply Finset.sum_congr rfl
     intro j hj
     exact byte_plane mask n j (Finset.mem_range.mp hj) hm
@@ -3460,9 +3462,9 @@ private theorem laneBudget_lt (d : ℕ) : laneBudget (2 ^ (d + 3)) < 2 ^ (2 ^ (d
       simpa only [Nat.mul_comm] using triple_lt_power d
     simpa only [Nat.add_assoc] using h.trans_lt hp
 
-private theorem packed_congr (w n : ℕ) {f g : ℕ → Moments}
+private theorem packed_congr (w n : ℕ) {f g : ℕ → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8}
     (h : ∀ i < n, f i = g i) : packed w n f = packed w n g := by
-  apply Moments.ext <;> apply pack_congr <;> intro i hi <;> rw [h i hi]
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.ext <;> apply pack_congr <;> intro i hi <;> rw [h i hi]
 
 private theorem combine_lane (d n mask : ℕ) :
     combine (2 * 2 ^ (d + 3) * n) (2 ^ (d + 3))
@@ -3501,11 +3503,11 @@ private theorem moments_filter_range (mask w : ℕ) :
   induction w with
   | zero => simp [moments, lane]
   | succ w ih =>
-    have hc := congrArg Moments.count ih
-    have hf := congrArg Moments.first ih
-    have hs := congrArg Moments.second ih
+    have hc := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.count ih
+    have hf := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.first ih
+    have hs := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.second ih
     simp only [moments, lane, Nat.mul_zero, Nat.zero_add] at hc hf hs
-    apply Moments.ext <;>
+    apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8.ext <;>
       simp only [moments, List.range_succ, List.filter_append,
         List.length_append, List.sum_append, List.map_append, lane,
         Nat.mul_zero, Nat.zero_add, Finset.sum_range_succ]
@@ -3574,11 +3576,11 @@ namespace RosserFastCompute
 open RosserScan RosserBitMoments RosserPackedBarrier
 open RosserPrefixParams RosserLogCertificate
 
-private def strictMoments {α : Type} (s : Moments) (f : Moments → α) : α :=
+private def strictMoments {α : Type} (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) (f : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 → α) : α :=
   forceNat s.count fun c => forceNat s.first fun u => forceNat s.second fun t =>
     f ⟨c, u, t⟩
 
-private theorem strictMoments_eq {α : Type} (s : Moments) (f : Moments → α) :
+private theorem strictMoments_eq {α : Type} (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) (f : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8 → α) :
     strictMoments s f = f s := by
   cases s with
   | mk c u t => simp only [strictMoments, RosserScan.forceNat_eq]
@@ -3586,7 +3588,7 @@ private theorem strictMoments_eq {α : Type} (s : Moments) (f : Moments → α) 
 private def depthFor (len : ℕ) : ℕ :=
   if len ≤ 8 then 0 else Nat.log2 ((len - 1) / 8) + 1
 
-private def stepWith (mom : ℕ → ℕ → Moments) (mask a b v : ℕ) : Option ℕ :=
+private def stepWith (mom : ℕ → ℕ → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8) (mask a b v : ℕ) : Option ℕ :=
   let len := b - a
   let depth := depthFor len
   strictMoments (mom depth mask) fun s =>
@@ -3613,7 +3615,7 @@ private theorem windowOffsets_eq_enumBits (depth mask len : ℕ) (hm : mask < 2 
   intro d hd
   omega
 
-private theorem stepWith_sound (mom : ℕ → ℕ → Moments)
+private theorem stepWith_sound (mom : ℕ → ℕ → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_product_bound_4500_to_1e8)
     (hmom : ∀ depth mask len, mask < 2 ^ len →
       len ≤ 2 ^ (depth + 3) →
       mom depth mask = RosserBitMoments.moments

@@ -10,6 +10,8 @@ Mechanical edits: this comment; `theorem solution` renamed
   `_root_.P2MRelease.sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402`;
   202 other top-level named declarations made `private`;
   its CR LF line ends written as LF. Otherwise the accepted text, byte for byte.
+Renamed on 2026-12-27 (duplicate names; the owner's decision of that day): 36 occurrences of 5 constants of this solution's private type `Moments`, 1 of them declared here, given the suffix `_vendored_<this module>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Mathlib.Data.Nat.Sqrt
 import Mathlib.NumberTheory.PrimeCounting
@@ -90,19 +92,19 @@ end RosserBitSieve
 
 namespace RosserBitMoments
 
-@[ext] private structure Moments where
+@[ext] private structure Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 where
   count : ℕ
   first : ℕ
   second : ℕ
   deriving DecidableEq, Repr
 
-private def moments (ds : List ℕ) : Moments :=
+private def moments (ds : List ℕ) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 :=
   ⟨ds.length, ds.sum, (ds.map (fun (d : ℕ) => d ^ 2)).sum⟩
 
-private def merge (s t : Moments) : Moments :=
+private def merge (s t : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 :=
   ⟨s.count + t.count, s.first + t.first, s.second + t.second⟩
 
-private def translate (offset : ℕ) (s : Moments) : Moments :=
+private def translate (offset : ℕ) (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 :=
   ⟨s.count, s.first + offset * s.count,
     s.second + 2 * offset * s.first + offset ^ 2 * s.count⟩
 
@@ -688,10 +690,10 @@ private theorem moments_shift (ds : List ℕ) (offset : ℕ) :
   induction ds with
   | nil => simp [moments, translate]
   | cons d ds ih =>
-    have hi := congrArg Moments.first ih
-    have hj := congrArg Moments.second ih
+    have hi := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.first ih
+    have hj := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.second ih
     simp only [moments, translate] at hi hj
-    apply Moments.ext
+    apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.ext
     · simp [moments, translate]
     · simp only [moments, translate, List.map_cons, List.sum_cons, List.length_cons]
       rw [hi]
@@ -701,7 +703,7 @@ private theorem moments_shift (ds : List ℕ) (offset : ℕ) :
       ring
 
 private theorem moments_perm {xs ys : List ℕ} (h : xs.Perm ys) : moments xs = moments ys := by
-  apply Moments.ext
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.ext
   · exact h.length_eq
   · exact h.sum_eq
   · exact (h.map (fun (d : ℕ) => d ^ 2)).sum_eq
@@ -893,18 +895,18 @@ namespace RosserPackedMoments
 
 open RosserBitMoments RosserScan
 
-private def strictMoments {α : Type} (s : Moments) (f : Moments → α) : α :=
+private def strictMoments {α : Type} (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402) (f : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 → α) : α :=
   forceNat s.count fun c => forceNat s.first fun a => forceNat s.second fun b =>
     f ⟨c, a, b⟩
 
-private def bytes (mask stripe : Nat) : Nat → Moments → Moments
+private def bytes (mask stripe : Nat) : Nat → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402
   | 0, s => s
   | j + 1, s =>
     forceNat ((mask >>> j) &&& stripe) fun bit =>
       strictMoments ⟨s.count + bit, s.first + j * bit, s.second + j * j * bit⟩
         (bytes mask stripe j)
 
-private def combine (bits half : Nat) (s : Moments) : Moments :=
+private def combine (bits half : Nat) (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 :=
   let stripe := RosserBitSieve.periodicMask (2 * half) (bits / (2 * half)) *
     (2 ^ half - 1)
   forceNat stripe fun stripe =>
@@ -915,12 +917,12 @@ private def combine (bits half : Nat) (s : Moments) : Moments :=
      (s.second &&& stripe) + ((s.second >>> half) &&& stripe) +
        2 * half * fr + half * half * cr⟩
 
-private def reduce (bits : Nat) : Nat → Nat → Moments → Moments
+private def reduce (bits : Nat) : Nat → Nat → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402
   | 0, _, s => s
   | fuel + 1, half, s =>
     strictMoments (combine bits half s) (reduce bits fuel (2 * half))
 
-private def packedMoments (depth mask : Nat) : Moments :=
+private def packedMoments (depth mask : Nat) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 :=
   let bits := 2 ^ (depth + 3)
   forceNat (RosserBitSieve.periodicMask 8 (bits / 8)) fun stripe =>
     strictMoments (bytes mask stripe 8 ⟨0, 0, 0⟩) fun s =>
@@ -930,17 +932,17 @@ private def packedMoments (depth mask : Nat) : Moments :=
 
 open RosserPackedBarrier
 
-private theorem strictMoments_eq {α : Type} (s : Moments) (f : Moments → α) :
+private theorem strictMoments_eq {α : Type} (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402) (f : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 → α) :
     strictMoments s f = f s := by
   cases s
   simp only [strictMoments, RosserPackedBarrier.forceNat_eq]
 
-private def packed (w n : ℕ) (f : ℕ → Moments) : Moments :=
+private def packed (w n : ℕ) (f : ℕ → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 :=
   ⟨pack (2 ^ w) n (fun i => (f i).count),
    pack (2 ^ w) n (fun i => (f i).first),
    pack (2 ^ w) n (fun i => (f i).second)⟩
 
-private def lane (mask w i : ℕ) : Moments :=
+private def lane (mask w i : ℕ) : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402 :=
   ⟨∑ j ∈ Finset.range w, bitValue mask (w * i + j),
    ∑ j ∈ Finset.range w, j * bitValue mask (w * i + j),
    ∑ j ∈ Finset.range w, j * j * bitValue mask (w * i + j)⟩
@@ -983,7 +985,7 @@ private theorem pair_extract (w n : ℕ) (hw : 0 < w) (f : ℕ → ℕ)
       Nat.div_eq_of_lt (hf (2 * i) (by omega)), Nat.zero_add,
       Nat.and_two_pow_sub_one_eq_mod, Nat.mod_eq_of_lt (hf (2 * i + 1) (by omega))]
 
-private theorem combine_sound (w n : ℕ) (hw : 0 < w) (f : ℕ → Moments)
+private theorem combine_sound (w n : ℕ) (hw : 0 < w) (f : ℕ → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402)
     (hc : ∀ i < 2 * n, (f i).count < 2 ^ w)
     (hf : ∀ i < 2 * n, (f i).first < 2 ^ w)
     (hs : ∀ i < 2 * n, (f i).second < 2 ^ w) :
@@ -1000,12 +1002,12 @@ private theorem combine_sound (w n : ℕ) (hw : 0 < w) (f : ℕ → Moments)
   obtain ⟨hsl, hsr⟩ := pair_extract w n hw (fun i => (f i).second) hs
   simp only [combine, RosserPackedBarrier.forceNat_eq, hstripe, packed]
   rw [hcl, hcr, hfl, hfr, hsl, hsr]
-  apply Moments.ext <;> simp only [merge, translate, pack_add, pack_mul] <;> ring
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.ext <;> simp only [merge, translate, pack_add, pack_mul] <;> ring
 
 private theorem lane_pair (mask w i : ℕ) :
     lane mask (2 * w) i = merge (lane mask w (2 * i))
       (translate w (lane mask w (2 * i + 1))) := by
-  apply Moments.ext
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.ext
   · exact blockSum_pair (bitValue mask) w i
   · simp only [lane, merge, translate]
     rw [show 2 * w = w + w by omega, Finset.sum_range_add]
@@ -1043,7 +1045,7 @@ private theorem lane_pair (mask w i : ℕ) :
     rw [hsum]
     ring
 
-private theorem bytes_eq (mask stripe j : ℕ) (s : Moments) :
+private theorem bytes_eq (mask stripe j : ℕ) (s : Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402) :
     bytes mask stripe j s =
       ⟨s.count + ∑ i ∈ Finset.range j, ((mask >>> i) &&& stripe),
        s.first + ∑ i ∈ Finset.range j, i * ((mask >>> i) &&& stripe),
@@ -1052,7 +1054,7 @@ private theorem bytes_eq (mask stripe j : ℕ) (s : Moments) :
   | zero => simp [bytes]
   | succ j ih =>
     simp only [bytes, RosserPackedBarrier.forceNat_eq, strictMoments_eq, ih, Finset.sum_range_succ]
-    apply Moments.ext <;> dsimp only <;> ring
+    apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.ext <;> dsimp only <;> ring
 
 private theorem pack_sum (q n terms : ℕ) (f : ℕ → ℕ → ℕ) :
     pack q n (fun i => ∑ j ∈ Finset.range terms, f i j) =
@@ -1087,7 +1089,7 @@ private theorem bytes_sound (mask n : ℕ) (hm : mask < 2 ^ (8 * n)) :
     bytes mask (RosserBitSieve.periodicMask 8 n) 8 ⟨0, 0, 0⟩ =
       packed 8 n (lane mask 8) := by
   rw [bytes_eq]
-  apply Moments.ext <;> simp only [packed, lane, Nat.zero_add, pack_sum]
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.ext <;> simp only [packed, lane, Nat.zero_add, pack_sum]
   · apply Finset.sum_congr rfl
     intro j hj
     exact byte_plane mask n j (Finset.mem_range.mp hj) hm
@@ -1151,9 +1153,9 @@ private theorem laneBudget_lt (d : ℕ) : laneBudget (2 ^ (d + 3)) < 2 ^ (2 ^ (d
       simpa only [Nat.mul_comm] using triple_lt_power d
     simpa only [Nat.add_assoc] using h.trans_lt hp
 
-private theorem packed_congr (w n : ℕ) {f g : ℕ → Moments}
+private theorem packed_congr (w n : ℕ) {f g : ℕ → Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402}
     (h : ∀ i < n, f i = g i) : packed w n f = packed w n g := by
-  apply Moments.ext <;> apply pack_congr <;> intro i hi <;> rw [h i hi]
+  apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.ext <;> apply pack_congr <;> intro i hi <;> rw [h i hi]
 
 private theorem combine_lane (d n mask : ℕ) :
     combine (2 * 2 ^ (d + 3) * n) (2 ^ (d + 3))
@@ -1192,11 +1194,11 @@ private theorem moments_filter_range (mask w : ℕ) :
   induction w with
   | zero => simp [moments, lane]
   | succ w ih =>
-    have hc := congrArg Moments.count ih
-    have hf := congrArg Moments.first ih
-    have hs := congrArg Moments.second ih
+    have hc := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.count ih
+    have hf := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.first ih
+    have hs := congrArg Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.second ih
     simp only [moments, lane, Nat.mul_zero, Nat.zero_add] at hc hf hs
-    apply Moments.ext <;>
+    apply Moments_vendored_Sol_TaoFivePrimes_rosser_schoenfeld_theta_lower_finite_large_high_cert402.ext <;>
       simp only [moments, List.range_succ, List.filter_append,
         List.length_append, List.sum_append, List.map_append, lane,
         Nat.mul_zero, Nat.zero_add, Finset.sum_range_succ]
