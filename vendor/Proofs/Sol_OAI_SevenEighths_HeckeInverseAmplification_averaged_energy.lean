@@ -9,11 +9,18 @@ Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-
 Mechanical edits: this comment; `theorem solution` renamed
   `_root_.P2MRelease.sol_OAI_SevenEighths_HeckeInverseAmplification_averaged_energy`;
   104 other top-level named declarations made `private`. Otherwise the accepted text, byte for byte.
+Renamed on 2026-12-28 (duplicate names; the owner's decision "Rename duplicates" of 2026-12-27): 3 occurrences of 1 constant (the abbreviation `HeckeInverseAmplification.PrimeIdeal` of bundle `Def_OAIHecke78B022`, renamed there) given the suffix `_vendored_<bundle>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
+Edited on 2026-12-28 (the same decision): one import line added after the accepted text's own imports,
+  `import P2MRelease.PrimeIdealHIA`, a module of this repository that declares the platform's
+  `abbrev OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal` again under its own name, so that the published
+  statement of this theorem, which names it, compiles unchanged (CHANGES-FROM-PROVE2ME.md).
 -/
 import Mathlib
 import Definitions.Def_HeckeSevenEighths
 import Definitions.Def_OAIHecke78B022
 import Theorems.Thm_OAI_SmoothMobiusCorrection_prime_norm_two_le
+import P2MRelease.PrimeIdealHIA
 
 section
 -- module Solutions.OAIHecke.OAI.NumberTheory.DirichletL.ConductorPresentation
@@ -1993,7 +2000,7 @@ private theorem primeRowMap_injective : Function.Injective primeRowMap := by
   · apply Subtype.ext
     exact congrArg (fun r : FreeRow×NonzeroIdeal => r.2.val) hh
 
-private theorem primeRowMap_norm_bound (p : FreeRow×PrimeIdeal) (U V : ℝ)
+private theorem primeRowMap_norm_bound (p : FreeRow×PrimeIdeal_vendored_Def_OAIHecke78B022) (U V : ℝ)
     (hU : (Ideal.span {p.1.val}).absNorm≤U) (hV : (p.2.val.absNorm : ℝ)≤V) :
     ((Ideal.span {((primeRowMap p).val)}).absNorm : ℝ)≤U*V^6 := by
   have hn := rowMap_norm (p.1,⟨p.2.val,p.2.property.ne_zero⟩)
@@ -2002,7 +2009,7 @@ private theorem primeRowMap_norm_bound (p : FreeRow×PrimeIdeal) (U V : ℝ)
   exact mul_le_mul hU (pow_le_pow_left₀ (Nat.cast_nonneg _) hV 6)
     (by positivity) ((Nat.cast_nonneg _).trans hU)
 
-private theorem averaged_energy_oai (data : RowData) (rows : Finset FreeRow) (primes : Finset PrimeIdeal)
+private theorem averaged_energy_oai (data : RowData) (rows : Finset FreeRow) (primes : Finset PrimeIdeal_vendored_Def_OAIHecke78B022)
     (W : ℝ→ℂ) (a b : ℝ) (ha : 0<a) (hb : 0≤b)
     (hWs : Function.support W⊆Icc a b) (hW : ContDiff ℝ ∞ W)
     (D U V E : ℝ) (hD : 0<D) (hV : 1≤V)
@@ -2028,7 +2035,7 @@ private theorem averaged_energy_oai (data : RowData) (rows : Finset FreeRow) (pr
   have hl : Real.log D-Real.log V≤Real.log D := by linarith [Real.log_nonneg hV]
   obtain ⟨B,hB,hmajor,henergy⟩ := exists_scale_majorant R data.character W a b hb hWs hW
     (Real.log D-Real.log V) (Real.log D) E hl (hraw0 R hR) (hraw1 R hR)
-  have hamp (u : FreeRow) (hu : u∈rows) (P : PrimeIdeal) (hP : P∈primes) :
+  have hamp (u : FreeRow) (hu : u∈rows) (P : PrimeIdeal_vendored_Def_OAIHecke78B022) (hP : P∈primes) :
       ‖polynomial (data.character ⟨u.val,u.property.1⟩) true W D 0 0‖^2≤4*B (primeRowMap (u,P)) := by
     have hN : (1 : ℝ)≤P.val.absNorm := by
       exact_mod_cast (show 1≤P.val.absNorm from (SmoothMobiusCorrection.prime_norm_two_le P).trans' (by norm_num))

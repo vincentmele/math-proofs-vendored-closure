@@ -6,6 +6,8 @@ By dbenbenn, published 2026-10-09 02:11 UTC.
 Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-09-24 15:55 UTC.
   (This bundle is dated 2026-10-09 02:11 UTC.)
 Mechanical edits: this comment only. Otherwise the bundle, byte for byte.
+Renamed on 2026-12-28 (duplicate names; the owner's decision "Rename duplicates" of 2026-12-27): 1 occurrence of 1 constant (the abbreviation `HeckeInverseAmplification.PrimeIdeal` of bundle `Def_OAIHecke78B022`, renamed there) given the suffix `_vendored_<bundle>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Mathlib
 import Lean.Elab.Tactic.Omega
@@ -1684,7 +1686,7 @@ def RawScaleEnergy (data : RowData) (W : ℝ→ℂ) (U D V E : ℝ) : Prop :=
       ∑ v∈R, ‖polynomial (data.character v) true W (Real.exp l) 0 0‖^2≤E
 
 def typedPrimePool (M : Ideal O) [NeZero M] (H : Subgroup (O ⧸ M)ˣ)
-    (S : Finset (Ideal O)) (a b x : ℝ) : Finset PrimeIdeal :=
+    (S : Finset (Ideal O)) (a b x : ℝ) : Finset PrimeIdeal_vendored_Def_OAIHecke78B022 :=
   (CenteredMomentPrimePool.primePool M H S a b x).subtype Prime
 
 end SevenEighths.HeckeInverseAmplification

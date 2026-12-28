@@ -9,6 +9,8 @@ Licence: Apache License 2.0, under Prove2Me's terms for contributions from 2026-
 Mechanical edits: this comment; `theorem solution` renamed
   `_root_.P2MRelease.sol_OAI_SevenEighths_HeckeInverseAmplification_no_slot_rowwise_endpoint`;
   119 other top-level named declarations made `private`. Otherwise the accepted text, byte for byte.
+Renamed on 2026-12-28 (duplicate names; the owner's decision "Rename duplicates" of 2026-12-27): 1 occurrence of 1 constant (the abbreviation `HeckeInverseAmplification.PrimeIdeal` of bundle `Def_OAIHecke78B022`, renamed there) given the suffix `_vendored_<bundle>`; every rename is
+  listed in CHANGES-FROM-PROVE2ME.md. Statements and proofs are otherwise unchanged.
 -/
 import Mathlib
 import Lean.Elab.Tactic.Omega
@@ -1790,7 +1792,7 @@ private theorem typedPrimePool_card (M : Ideal O) [NeZero M] (H : Subgroup (O �
 
 private theorem typedPrimePool_norm (M : Ideal O) [NeZero M] (H : Subgroup (O ⧸ M)ˣ)
     (S : Finset (Ideal O)) (a b x : ℝ) (ha : 0≤a) (hab : a≤b) (hx : 0<x)
-    (P : PrimeIdeal) (hP : P∈typedPrimePool M H S a b x) :
+    (P : PrimeIdeal_vendored_Def_OAIHecke78B022) (hP : P∈typedPrimePool M H S a b x) :
     (P.val.absNorm : ℝ)≤x*b := by
   have hh := Finset.mem_subtype.mp hP
   exact (PNT.AnnularPrimeMass.norm_bounds_of_mem_annularPrimeIdeals ha hab hx

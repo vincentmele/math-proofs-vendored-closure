@@ -1,5 +1,9 @@
 math-proofs-vendored-closure
-Copyright 2026 Vincent Mele (the repository's own code: lakefile, Check.lean, tools)
+Copyright 2026 Vincent Mele (the repository's own code: lakefile, Check.lean, vendor/P2MRelease/Close.lean,
+vendor/P2MRelease/PrimeIdealHIA.lean, tools; Apache License 2.0). vendor/P2MRelease/PrimeIdealHIA.lean declares
+again, with the platform's name and body, the abbreviation OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal of
+the Prove2Me bundle OAIHecke78B022 (by its author named below), whose own copy is renamed here
+(CHANGES-FROM-PROVE2ME.md).
 
 This repository vendors, under vendor/, theorem statements, accepted proofs and definition bundles published on
 Prove2Me (https://prove2.me) by the users named below, each listed with its Prove2Me id, its author's username and

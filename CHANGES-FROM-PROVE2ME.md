@@ -423,15 +423,31 @@ Renamed, each with the suffix `_vendored_<module>` and at every occurrence found
 - in each of the three solutions, its own copy of the instance (the copy in the other solution is unchanged). The
   instances are used by instance resolution only; no text names them, so the declaration is the only occurrence;
 - in bundle `Def_OAIHecke78B022`, the constant that the statement does not mean,
-  `HeckeInverseAmplification.PrimeIdeal`, at its declaration and its one use in the same bundle. No other module
-  names it.
+  `HeckeInverseAmplification.PrimeIdeal`, at its declaration, at its one use in the same bundle, and at every use
+  outside published statements: one in bundle `Def_OAIHecke78B024` and four in two accepted solutions (`.ilean`
+  references of every module, parsed as JSON; for `Def_OAIHecke78B024` and the solution of `averaged_energy`, whose
+  build data an interrupted rebuild had removed, from a compile against the bundle as it was before the rename).
+
+One published statement names that abbreviation itself: `OAI.SevenEighths.HeckeInverseAmplification.averaged_energy`
+writes `(primes : Finset PrimeIdeal)` inside `namespace SevenEighths.HeckeInverseAmplification`, and on Prove2Me it
+imports `Def_OAIHecke78B022`. Its text cannot change, so the repository's own module `vendor/P2MRelease/PrimeIdealHIA.lean`
+(Apache-2.0, like `vendor/P2MRelease/Close.lean`) declares the abbreviation again with the platform's name and body,
+`abbrev OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal := OAI.SmoothMobiusCorrection.PrimeIdeal`, and the
+accepted solution of `averaged_energy` gets one added import line, `import P2MRelease.PrimeIdealHIA`, after its own
+imports (recorded in its header). That statement module therefore sees the abbreviation under its own name, exactly
+as on Prove2Me; the statement of `repeated_weight_bound` does not (its import closure, 76 modules, does not reach the
+alias module). Of the 162 modules that reach the alias module here, 29 have `Def_OAIHecke78B022` in their import
+closure on Prove2Me, where the platform's constant of that name is; in the other 133 no identifier (23,439
+occurrences checked) can resolve to the alias or to the renamed constant. A repeated scan of all public constants
+with the alias in place finds no clash of either name.
 
 No statement changes. Controls (each compile of this repository's own file, before and after): the two solutions
 `Sol_OAI_SevenEighths_CenteredMomentEnergyCanonicalAmplifiedUniform_actual_original_subsets_amplified_power` and
 `Sol_OAI_SevenEighths_ProbePhysical_rawPhysicalTotalIntegral_eq_triple` fail with "has already been declared"
 before and compile after; a file with the statement's namespace and `open` lines, the two bundles that it imports
 on Prove2Me and `Def_OAIHecke78B022` fails with "Ambiguous term PrimeIdeal" before and compiles after (without
-`Def_OAIHecke78B022` it compiles before as well).
+`Def_OAIHecke78B022` it compiles before as well). The statement module of `averaged_energy` fails against its solution compiled without the
+added import and builds with it; the statement module of `repeated_weight_bound` builds.
 
 | Module | Original name | New name | Kind | Reason | Occurrences rewritten |
 |---|---|---|---|---|---|
@@ -439,6 +455,10 @@ on Prove2Me and `Def_OAIHecke78B022` fails with "Ambiguous term PrimeIdeal" befo
 | `Proofs.Sol_OAI_SevenEighths_ProbeFinalAssembly_fixed_high_bound` | `OAI.SevenEighths.ProbeHighRowFamily.instFiniteQuotientOIdeal_solutions_10` | `OAI.SevenEighths.ProbeHighRowFamily.instFiniteQuotientOIdeal_solutions_10_vendored_Sol_OAI_SevenEighths_ProbeFinalAssembly_fixed_high_bound` | named `local instance` | the same name is declared by `Proofs.Sol_OAI_SevenEighths_ProbeFinalAssembly_actual_high_probe_from_raw_moments` (in its import closure here) | 1 |
 | `Proofs.Sol_OAI_SevenEighths_ProbePhysical_rawPhysicalTotalIntegral_eq_triple` | `OAI.SevenEighths.ProbePhysical.instMeasurableSingletonClassSourceRawIndex_2` | `OAI.SevenEighths.ProbePhysical.instMeasurableSingletonClassSourceRawIndex_2_vendored_Sol_OAI_SevenEighths_ProbePhysical_rawPhysicalTotalIntegral_eq_triple` | named `local instance` | the same name is declared by `Proofs.Sol_OAI_SevenEighths_ProbePhysical_rawSourceOnLines_integrable` (in its import closure here) | 1 |
 | `Definitions.Def_OAIHecke78B022` | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal` | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal_vendored_Def_OAIHecke78B022` | abbrev | makes `PrimeIdeal` ambiguous in the statement of `OAI.SevenEighths.ProbeCentralRepeatedProduct.repeated_weight_bound` (which means `OAI.SevenEighths.ProbePhysical.PrimeIdeal`) | 2 |
+| `Definitions.Def_OAIHecke78B024` | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal` (a use) | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal_vendored_Def_OAIHecke78B022` | use of the abbrev | the declaration in `Def_OAIHecke78B022` is renamed | 1 |
+| `Proofs.Sol_OAI_SevenEighths_HeckeInverseAmplification_averaged_energy` | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal` (a use) | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal_vendored_Def_OAIHecke78B022` | use of the abbrev | the declaration in `Def_OAIHecke78B022` is renamed | 3 |
+| `Proofs.Sol_OAI_SevenEighths_HeckeInverseAmplification_no_slot_rowwise_endpoint` | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal` (a use) | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal_vendored_Def_OAIHecke78B022` | use of the abbrev | the declaration in `Def_OAIHecke78B022` is renamed | 1 |
+| `P2MRelease.PrimeIdealHIA` (new, this repository's own) | - | `OAI.SevenEighths.HeckeInverseAmplification.PrimeIdeal` (the platform's name and body) | abbrev | the statement of `OAI.SevenEighths.HeckeInverseAmplification.averaged_energy` names it; imported only by that theorem's accepted solution (one added import line) | - |
 
 ## Line ends of three statements
 

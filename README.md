@@ -66,5 +66,5 @@ jobs on a small machine (`LEAN_NUM_THREADS`).
 The vendored Prove2Me content is attributed in `NOTICE` and in the header of each file. Prove2Me's terms put public
 contributions under the Apache License 2.0 (`LICENSE`) from 2026-09-24 15:55 UTC. Items dated before then are marked
 `[pre-2026-09-24]` in `NOTICE`: their licence status is not confirmed, and their authors may ask for them to be removed
-or relicensed. The repository's own files (`lakefile.lean`, `Check.lean`, `vendor/P2MRelease/Close.lean`) are under
-the Apache License 2.0.
+or relicensed. The repository's own files (`lakefile.lean`, `Check.lean`, `vendor/P2MRelease/Close.lean`,
+`vendor/P2MRelease/PrimeIdealHIA.lean`) are under the Apache License 2.0.
