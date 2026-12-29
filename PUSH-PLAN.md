@@ -9,7 +9,7 @@ about 1 GB. The figures below are the zlib-compressed sizes of the objects that 
 | 1 | `2aa0da4` | statements, accepted proofs, bundles other than the Dusart mesh parts, Lake project, LICENSE | 0.39 GB |
 | 2 | `46b1108` | Dusart mesh bundles, first 2,981 of 5,961 | 0.90 GB |
 | 3 | `7ae7e3f` | Dusart mesh bundles, last 2,980 | 0.97 GB |
-| 4 | `main` | the renames of duplicate names, the module `vendor/P2MRelease/PrimeIdealHIA.lean`, README, NOTICE, CHANGES-FROM-PROVE2ME.md, licence flags, BUILD.md, CHECK-OUTPUT.txt, this file, and the README's revision of 2026-12-29 (module count, build result, line endings; documentation only) | < 0.01 GB |
+| 4 | `main` | the renames of duplicate names, the module `vendor/P2MRelease/PrimeIdealHIA.lean`, README, NOTICE, CHANGES-FROM-PROVE2ME.md, licence flags, BUILD.md, CHECK-OUTPUT.txt, this file, and the revisions of 2026-12-29 (README: module count, build result, line endings; one word of CHANGES-FROM-PROVE2ME.md; documentation only) | < 0.01 GB |
 
 Every commit is authored and committed by Vincent Mele `<vincentmele@users.noreply.github.com>`.
 

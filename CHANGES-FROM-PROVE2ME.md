@@ -24,7 +24,7 @@ Nothing on Prove2Me is changed. Every file under `vendor/` is generated from the
 | `Definitions.Def_TGRZ_TG17b_Zeta3` | `TernaryGoldbach.MinorArcs.zeta_three_halves_nonneg` | `TernaryGoldbach.MinorArcs.zeta_three_halves_nonneg_vendored_Def_TGRZ_TG17b_Zeta3` | both bundles declare it; the bundle `V2T33_TIIDefs2` imports both (through `V2T9_T2Defs`), so the pair may already clash on the platform itself |
 | `Definitions.Def_TGRZ_TG17b_Zeta3` | `TernaryGoldbach.MinorArcs.rpow_three_halves` | `TernaryGoldbach.MinorArcs.rpow_three_halves_vendored_Def_TGRZ_TG17b_Zeta3` | both bundles declare it; the bundle `V2T33_TIIDefs2` imports both (through `V2T9_T2Defs`), so the pair may already clash on the platform itself |
 
-## Renames of 2026-12-27 (duplicate names; the owner's decision of that day)
+## Renames of 2026-12-27 (duplicate names; the author's decision of that day)
 
 The ten bundles `Definitions.Def_PNT_Kadiri_HeckeBridge_433_0001` to `_0010` copy 481 declarations of the bundles
 `Definitions.Def_OAIHecke78B*` under the same names. On Prove2Me no module imports both: there a statement is
