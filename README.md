@@ -21,7 +21,11 @@ repository with its SHA-256 and the commit it was taken from.
 
 - `vendor/`: 4,021 Prove2Me theorems (statement module `Theorems/Thm_*.lean` and accepted proof `Proofs/Sol_*.lean`)
   and 7,174 definition bundles (`Definitions/Def_*.lean`): the closure of the mission's 108 proved theorems, of the 8
-  platform theorems its proofs import, and of the three platform theorems named below. 15,217 modules.
+  platform theorems its proofs import, and of the three platform theorems named below: 15,218 modules, two of them
+  (`vendor/P2MRelease/Close.lean` and `vendor/P2MRelease/PrimeIdealHIA.lean`) this repository's own. 4,018 of the
+  4,021 statements are byte-identical to the platform text; the other 3
+  (`TaoFivePrimes.rosser_schoenfeld_theta_lower_finite_large_{low,mid,high}`) differ only in line endings (the
+  platform text has CR LF).
 - The proofs were chosen by a derivation in which every theorem has one accepted, non-deprecated proof whose
   closure contains none of these platform theorems:
   - the platform's formal proofs of the generalised and extended Riemann hypotheses
@@ -39,7 +43,12 @@ repository with its SHA-256 and the commit it was taken from.
   Those proofs have not been refereed; this describes the platform as it stood on 27 December 2026. They are part of
   this closure and are built here. The paper's own proofs use no such result.
 - `Check.lean` runs `#print axioms` on the 108 theorems of the mission, the 8 platform theorems they import and the
-  three theorems above. `BUILD.md` records the build and its output.
+  three theorems above. `BUILD.md` records the build: `lake build Check` with stock Lean v4.33.1 and Mathlib
+  `0df444a`, 0 errors. `CHECK-OUTPUT.txt` gives the output for those 119 theorems: each depends on `propext`,
+  `Classical.choice` and `Quot.sound` only.
+- Here a statement module imports its proof, so names meet that never meet on Prove2Me. They are renamed with the
+  suffix `_vendored_<module>` at every occurrence that Lean's name resolution (`.ilean`) finds, and each rename is
+  listed in `CHANGES-FROM-PROVE2ME.md`; no published statement is changed.
 - `NOTICE` names the author of every vendored item and its licence status. `CHANGES-FROM-PROVE2ME.md` lists every
   difference from the platform's texts: the generator's mechanical edits, the attribution header of each file, and
   the renames of duplicate names. `licence_flags.json` lists the items dated before Prove2Me's licence cut-off.
